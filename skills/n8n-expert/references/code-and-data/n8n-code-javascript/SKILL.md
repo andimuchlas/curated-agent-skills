@@ -5,6 +5,23 @@ description: Write JavaScript code in n8n Code nodes. Use when writing JavaScrip
 
 # JavaScript Code Node
 
+## Contents
+- Quick Start
+- Mode Selection Guide
+- Data Access Patterns
+- Critical: Webhook Data Structure
+- Return Format Requirements
+- Common Patterns Overview
+- Error Prevention - Top Mistakes
+- Built-in Functions & Helpers
+- Best Practices
+- Production Gotchas
+- When to Use Code Node
+- Integration with Other Skills
+- Quick Reference Checklist
+- Additional Resources
+
+
 Expert guidance for writing JavaScript code in n8n Code nodes.
 
 ---

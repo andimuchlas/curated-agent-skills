@@ -1,5 +1,17 @@
 # False Positives Guide
 
+## Contents
+- What Are False Positives?
+- Philosophy
+- Common False Positives
+- Validation Profile Strategies
+- Decision Framework
+- Documentation Template
+- Known false positives and blind spots (n8n-mcp 2.85.0)
+- What the validator no longer flags
+- Summary
+
+
 When validation warnings are acceptable and how to handle them.
 
 ---

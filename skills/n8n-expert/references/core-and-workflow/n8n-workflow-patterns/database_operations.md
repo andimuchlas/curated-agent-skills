@@ -1,5 +1,22 @@
 # Database Operations Pattern
 
+## Contents
+- Pattern Structure
+- Core Components
+- Common Use Cases
+- Database Node Configuration
+- Batch Processing
+- Transaction Handling
+- Data Transformation
+- Performance Optimization
+- Error Handling
+- Security Best Practices
+- Common Gotchas
+- Real Template Examples
+- Checklist for Database Workflows
+- Summary
+
+
 **Use Case**: Read, write, sync, and manage database data in workflows.
 
 ---

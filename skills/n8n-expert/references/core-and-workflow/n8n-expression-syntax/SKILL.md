@@ -5,6 +5,28 @@ description: Validate n8n expression syntax and fix common errors. Use when writ
 
 # n8n Expression Syntax
 
+## Contents
+- Expression Format
+- Core Variables
+- 🚨 CRITICAL: Webhook Data Structure
+- Common Patterns
+- When NOT to Use Expressions
+- The transform gatekeeper
+- `$jmespath()` — query nested JSON in one expression
+- The Set-node antipattern and branch convergence
+- Validation Rules
+- Common Mistakes
+- Working Examples
+- Data Type Handling
+- Advanced Patterns
+- Performance: expression complexity is (almost) free
+- Debugging Expressions
+- Expression Helpers
+- Best Practices
+- Related Skills
+- Summary
+
+
 Expert guide for writing correct n8n expressions in workflows.
 
 ---

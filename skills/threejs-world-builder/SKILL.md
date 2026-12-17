@@ -1,6 +1,6 @@
 ---
 name: threejs-world-builder
-description: Comprehensive Three.js and WebGL 3D world creation suite. Covers realistic water oceans, terrain and procedural landscapes, procedural architecture, sky and atmosphere, sun crepuscular rays, weather systems (rain, snow, storms), four-season transitions, high-poly geometry, PBR textures, Retina rendering, and virtual tours.
+description: Comprehensive Three.js and WebGL 3D world creation suite. Covers realistic water oceans, terrain and procedural landscapes, procedural architecture, sky and atmosphere, sun crepuscular rays, weather systems (rain, snow, storms), four-season transitions, high-poly geometry, PBR textures, Retina rendering, and virtual tours. Use when building realistic 3D outdoor scenes in Three.js/WebGL, such as ocean, terrain, sky, weather, seasons, or virtual tours.
 ---
 
 # Three.js 3D World & Environment Builder

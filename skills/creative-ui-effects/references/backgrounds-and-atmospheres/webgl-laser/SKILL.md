@@ -5,6 +5,18 @@ description: Create a fixed full-screen WebGL laser background effect with a thi
 
 # WebGL Laser
 
+## Contents
+- Scope
+- Visual Target
+- Layering
+- Brand Color
+- Raw WebGL Setup
+- Initializer
+- Tuning Knobs
+- Taste Rules
+- Avoid
+
+
 ## Scope
 - Apply only to the laser background effect.
 - Use a fixed full-screen canvas behind the DOM.

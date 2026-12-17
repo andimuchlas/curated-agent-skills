@@ -5,6 +5,26 @@ description: Build rich, scroll-controlled real-time Three.js experiences as one
 
 # Build Three.js Scroll Worlds
 
+## Contents
+- Route the request correctly
+- Read the build references
+- Start with the output, not the template
+- Write the world bible before code
+- Author a scene ledger
+- Build one persistent spatial architecture
+- Give the world real detail
+- Map native scroll to deterministic state
+- Author the camera as cinematography
+- Interpolate world state from the same conductor
+- Add interactions without fighting scroll
+- Keep the DOM story semantic
+- Load progressively
+- Hold a measurable performance budget
+- Respect motion, access, and failure
+- Verify the whole journey
+- Deliver
+
+
 Build one detailed real-time world and use native document scroll as its deterministic conductor. Keep the renderer, scene graph, and spatial continuity alive while camera composition, light, fog, animation, copy, and interaction focus move through authored chapters.
 
 The mechanism is **one persistent Three.js world + one normalized reversible scroll state**. If removing either makes the experience collapse into stacked sections, this skill applies.

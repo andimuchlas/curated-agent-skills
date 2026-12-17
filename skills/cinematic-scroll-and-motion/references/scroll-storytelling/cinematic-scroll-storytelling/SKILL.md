@@ -5,6 +5,25 @@ description: Create cinematic scroll-driven landing pages with Lenis smooth scro
 
 # Cinematic Scroll Storytelling
 
+## Contents
+- Use When
+- Effect Vocabulary
+- Target Feel
+- Core Stack
+- Motion Tokens
+- Page Anatomy
+- Markup Pattern
+- Preloader Sequence
+- Split Text Reveal
+- Scroll-Triggered Reveals
+- Scroll-Linked Progression
+- Sticky Card Stack
+- Parallax
+- Build Order
+- Prompt Template
+- QA Checklist
+
+
 ## Use When
 - A page should feel like a premium editorial story that unfolds as the user scrolls.
 - The user mentions scroll-driven storytelling, scroll-linked animation, sticky card stacks, parallax, split text, preloader, or cinematic progression.

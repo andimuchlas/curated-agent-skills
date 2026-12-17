@@ -1,5 +1,23 @@
 # HTTP API Integration Pattern
 
+## Contents
+- Pattern Structure
+- Core Components
+- Common Use Cases
+- Authentication Methods
+- Handling API Responses
+- Rate Limiting
+- Request Configuration
+- Error Handling Patterns
+- Response Transformation
+- Testing & Debugging
+- Performance Optimization
+- Common Gotchas
+- Real Template Examples
+- Checklist for API Integration
+- Summary
+
+
 **Use Case**: Fetch data from REST APIs, transform it, and use it in workflows.
 
 ---

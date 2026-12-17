@@ -5,6 +5,25 @@ description: Interpret validation errors and guide fixing them. Use when encount
 
 # n8n Validation Expert
 
+## Contents
+- Validation Philosophy
+- Error Severity Levels
+- The Validation Loop
+- Validation Profiles
+- Common Error Types
+- Auto-Sanitization System
+- False Positives
+- Validation Result Structure
+- Workflow Validation
+- Recovery Strategies
+- Auto-Fix Capabilities
+- Best Practices
+- Running the workflow after it validates
+- Reviewing an existing workflow
+- Detailed Guides
+- Summary
+
+
 Expert guide for interpreting and fixing n8n validation errors.
 
 ---

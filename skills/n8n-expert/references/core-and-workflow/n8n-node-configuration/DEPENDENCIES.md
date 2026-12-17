@@ -1,5 +1,21 @@
 # Property Dependencies Guide
 
+## Contents
+- What Are Property Dependencies?
+- displayOptions Structure
+- Common Dependency Patterns
+- Finding Property Dependencies
+- Complex Dependency Examples
+- Nested Dependencies
+- Auto-Sanitization and Dependencies
+- Troubleshooting Dependencies
+- Advanced Patterns
+- Best Practices
+- Summary
+- Quick Reference: displayOptions and Common Dependency Patterns
+- Handling Conditional Requirements
+
+
 Deep dive into n8n property dependencies and displayOptions mechanism.
 
 ---

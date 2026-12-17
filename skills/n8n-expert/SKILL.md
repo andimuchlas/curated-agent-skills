@@ -1,6 +1,6 @@
 ---
 name: n8n-expert
-description: Comprehensive n8n workflow automation and AI agent suite. Covers workflow patterns, node configuration, expression syntax, error handling, subworkflows, custom JS/Python code tools, AI agent nodes, multi-instance management, and n8n MCP tools.
+description: Comprehensive n8n workflow automation and AI agent suite. Covers workflow patterns, node configuration, expression syntax, error handling, subworkflows, custom JS/Python code tools, AI agent nodes, multi-instance management, and n8n MCP tools. Use when building, debugging, or validating n8n workflows, writing n8n expressions or Code nodes, wiring n8n AI agents/RAG, self-hosting n8n, or calling n8n MCP tools.
 ---
 
 # n8n Automation & AI Workflow Expert

@@ -1,0 +1,185 @@
+% Monochrome research article template (pdfLaTeX or XeLaTeX).
+% Build:  pdflatex article && bibtex article && pdflatex article && pdflatex article
+%    or:  latexmk -pdf article.tex
+% If the target journal supplies its own class (elsarticle, IEEEtran, svjour3, ...),
+% use that class and move the content over; do not submit this layout.
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Encoding and fonts ----------
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+\fi
+
+% ---------- Layout ----------
+\usepackage[margin=2.5cm]{geometry}
+% \usepackage{lineno}\linenumbers   % many journals want line numbers for review
+
+% ---------- Math, tables, figures, units ----------
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{siunitx}
+\sisetup{group-separator={,}, group-minimum-digits=4}
+
+% ---------- Citations ----------
+\usepackage[round,authoryear]{natbib}   % use [numbers,sort&compress] for numeric styles
+
+% ---------- Links (black, no boxes); load last ----------
+\usepackage[colorlinks=true,allcolors=black]{hyperref}
+
+% ---------- Title block ----------
+\title{Informative Title Stating the Finding or Contribution}
+\author{%
+  First Author\thanks{Department, University, City, Country. ORCID: 0000-0000-0000-0000.
+  Corresponding author: name@example.org}
+  \and
+  Second Author\thanks{Department, Institution, City, Country.}
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+% At most 250 words unless the journal says otherwise. One or two sentences each:
+% context, gap, what was done (design, data, n), main result with numbers, implication.
+Context sentence. Gap sentence. We [method] using [data, n]. [Main result with
+effect size and uncertainty]. [Implication or contribution, no new claims].
+\end{abstract}
+
+\noindent\textbf{Keywords:} keyword one; keyword two; keyword three; keyword four
+
+% =====================================================================
+\section{Introduction}
+\label{sec:intro}
+
+% Funnel: problem and why it matters -> what is known (cited) -> specific gap
+% -> this paper's question -> contributions -> outline.
+State the problem and why it matters, with citations \citep{placeholder2024}.
+Summarise what is known and identify the specific gap.
+
+The contributions of this paper are:
+\begin{enumerate}
+  \item First contribution, stated as a testable or checkable claim.
+  \item Second contribution.
+  \item Third contribution (data, code, or method released, if applicable).
+\end{enumerate}
+
+Section~\ref{sec:related} positions this work against prior studies,
+Section~\ref{sec:methods} describes the methods, Section~\ref{sec:results} reports
+the results, and Section~\ref{sec:discussion} discusses them.
+
+% =====================================================================
+\section{Related Work}
+\label{sec:related}
+
+Group prior work by approach or finding. For each group, state what it established
+and how this paper differs \citep[see][Table~2]{placeholder2024}.
+
+% =====================================================================
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Data and Participants}
+Source, sampling, inclusion criteria, sample size and how it was determined,
+ethics approval (committee name and approval number), consent.
+
+\subsection{Model}
+Example of a numbered equation with every symbol defined at first use. The drag force
+on the body is
+\begin{equation}
+  F_\mathrm{d} = \tfrac{1}{2}\,\rho\, C_\mathrm{d}\, A\, v^{2},
+  \label{eq:drag}
+\end{equation}
+where $F_\mathrm{d}$ is the drag force (\si{\newton}), $\rho$ the fluid density
+(\si{\kilogram\per\cubic\metre}), $C_\mathrm{d}$ the dimensionless drag coefficient,
+$A$ the reference area (\si{\square\metre}), and $v$ the speed relative to the fluid
+(\si{\metre\per\second}). Equation~\eqref{eq:drag} assumes [conditions].
+
+\subsection{Statistical Analysis}
+Tests, models, software and version, significance threshold, correction for multiple
+comparisons, handling of missing data, pre-registration (registry and identifier).
+
+% =====================================================================
+\section{Results}
+\label{sec:results}
+
+Report findings without interpretation. Table~\ref{tab:main} gives the main results.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Main outcome by condition. Values are means with 95\% confidence intervals.}
+  \label{tab:main}
+  % Same decimals per column, so right alignment is decimal alignment. siunitx S columns
+  % (S[table-format=2.1]) also align on the decimal point but Pandoc cannot parse them.
+  \begin{tabular}{lrrc}
+    \toprule
+    Condition & $n$ & Mean (\si{\milli\second}) & 95\% CI \\
+    \midrule
+    Control      & 120 & 41.2 & 38.9--43.5 \\
+    Treatment A  & 118 & 35.7 & 33.6--37.8 \\
+    Treatment B  &  97 &  9.8 &  8.1--11.5 \\
+    \bottomrule
+  \end{tabular}
+
+  \smallskip
+  \parbox{0.8\linewidth}{\footnotesize Note. Placeholder values; replace with your data.
+  CI = confidence interval.}
+\end{table}
+
+% Figure: grayscale, vector PDF, caption below. Replace the box with
+% \includegraphics[width=\linewidth]{fig1.pdf}
+\begin{figure}[htbp]
+  \centering
+  \framebox[0.8\linewidth]{\rule{0pt}{4cm}Figure placeholder}
+  \caption{What the figure shows, and the key takeaway in one sentence.}
+  \label{fig:main}
+\end{figure}
+
+Figure~\ref{fig:main} shows [result]. The difference between Treatment A and Control
+was \SI{-5.5}{\milli\second} (95\% CI $-8.6$ to $-2.4$; $t(236) = -3.52$, $p < .001$,
+$d = -0.46$).
+
+% =====================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+Principal finding in one or two sentences. Comparison with prior work: agreement and
+disagreement, with citations. Mechanism or explanation, marked as interpretation.
+Implications for theory and practice.
+
+\subsection{Limitations and Threats to Validity}
+Internal validity, external validity (generalisability), construct validity,
+statistical conclusion validity; what each limitation means for the conclusions.
+
+% =====================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+Answer the research question and restate the contribution. No new results or claims.
+
+% =====================================================================
+\section*{Declarations}
+\paragraph{Data availability.} Repository and persistent identifier, or reason for restriction.
+\paragraph{Code availability.} Repository, version or commit, licence.
+\paragraph{Funding.} Funder and grant number, or ``This research received no external funding.''
+\paragraph{Competing interests.} The authors declare no competing interests.
+\paragraph{Author contributions.} CRediT roles per author.
+\paragraph{Use of generative AI.} State tools used and for what, per journal policy.
+
+\bibliographystyle{plainnat}   % replace with the journal's style file
+\bibliography{references}
+
+\appendix
+\section{Derivation of the Drag Model}
+\label{app:derivation}
+Full step-by-step derivation of Equation~\eqref{eq:drag}; each line follows from the previous one by a stated operation.
+
+\end{document}

@@ -1,5 +1,20 @@
 # Error Patterns - JavaScript Code Node
 
+## Contents
+- Overview
+- Error #1: Empty Code or Missing Return Statement
+- Error #2: Expression Syntax Confusion
+- Error #3: Return Shape
+- Error #4: Broken Strings & Escaping (JavaScript syntax errors)
+- Error #5: Missing Null Checks / Undefined Access
+- Error #6: UnsupportedFunctionError (Auth Helpers Blocked)
+- Error #7: $env is not defined / Cannot access $env
+- Error Prevention Checklist
+- Quick Error Reference
+- Debugging Tips
+- Summary
+
+
 Complete guide to avoiding the most common Code node errors.
 
 ---

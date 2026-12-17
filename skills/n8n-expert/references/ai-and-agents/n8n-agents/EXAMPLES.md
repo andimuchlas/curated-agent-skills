@@ -1,5 +1,12 @@
 # Examples
 
+## Contents
+- 1. Stateless agent core
+- 2. Slack router shell
+- 3. Domain sub-agent (Notion ideas)
+- Cross-references
+
+
 Three practical node-object snippets for the shell + core + sub-agent topology. These are **community n8n JSON fragments** to adapt, not full importable exports — credential IDs, workflow IDs, and channel/bot IDs are placeholders. Build with `n8n_update_partial_workflow` (`addNode` + `addConnection` on the `ai_*` outputs), then verify with `n8n_get_workflow` and `validate_workflow`.
 
 For the architecture these fit into, see **CHAT_AGENT_PATTERNS.md**.

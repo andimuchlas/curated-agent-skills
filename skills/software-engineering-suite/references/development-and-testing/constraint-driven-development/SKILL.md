@@ -5,6 +5,19 @@ description: Establishes a project's quality bar as a written contract and stops
 
 # Constraint-Driven Development
 
+## Contents
+- Overview
+- When to Use
+- Loading Constraints
+- The Process
+- Sane Defaults
+- Escalation Path
+- Common Rationalizations
+- Red Flags
+- Verification
+- See Also
+
+
 ## Overview
 
 Other skills in this pack describe what good looks like. `code-review-and-quality` gives you five axes. `test-driven-development` gives you a cycle. `security-and-hardening` gives you a threat list. All of that lives in prose the agent reads and may or may not follow, and none of it survives the end of the session.

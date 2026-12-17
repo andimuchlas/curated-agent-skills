@@ -5,6 +5,20 @@ description: Create React loading, processing, selected, current, focus, and pre
 
 # Beam Glow States
 
+## Contents
+- Install and import
+- Choose the effect
+- Start with one mounted wrapper
+- Wire loading state
+- Wire selected or current state
+- Wire focus and active state
+- Handle reduced motion
+- API reference
+- Respect the wrapper
+- Keep it restrained
+- Verify
+
+
 Use the beam as a decorative state accent. Keep the state understandable through text, shape, contrast, and the correct semantic attribute when the animation is absent.
 
 The API below was verified against `border-beam` 1.3.0. Recheck the official README and exported types when the installed version changes.

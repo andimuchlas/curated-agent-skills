@@ -5,6 +5,25 @@ description: Hardens code against vulnerabilities. Use when auditing an input ha
 
 # Security and Hardening
 
+## Contents
+- Overview
+- When to Use
+- Process: Threat Model First
+- The Three-Tier Boundary System
+- OWASP Top 10 Prevention Patterns
+- Input Validation Patterns
+- Triaging Dependency Audit Results
+- Rate Limiting
+- Secrets Management
+- Data Privacy & Compliance
+- Securing AI / LLM Features
+- Security Review Checklist
+- See Also
+- Common Rationalizations
+- Red Flags
+- Verification
+
+
 ## Overview
 
 Security-first development practices for web applications. Treat every external input as hostile, every secret as sacred, and every authorization check as mandatory. Security isn't a phase — it's a constraint on every line of code that touches user data, authentication, or external systems.

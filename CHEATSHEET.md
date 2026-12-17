@@ -1,6 +1,6 @@
 # Prompt Cheatsheet for curated-skills
 
-Quick prompt reference and trigger examples for each of the 12 Super-Skills. You can paste these prompts directly into your session with Google Antigravity (agy), Claude Code, or OpenAI Codex.
+Quick prompt reference and trigger examples for each of the 15 Super-Skills. You can paste these prompts directly into your session with Google Antigravity (agy), Claude Code, or OpenAI Codex.
 
 ---
 
@@ -128,11 +128,46 @@ Magic Prompts:
 
 ---
 
-## 12. document-master-suite
-Scope: Programmatic Office Documents (Word, Excel, PowerPoint, PDF)
+## 12. ai-engineering-suite
+Scope: RAG (Ingest, Chunking, Embeddings, Vector Stores, Retrieval, Evals), LLM Apps, Machine Learning
 
 Magic Prompts:
-- "Generate a formatted corporate Word (.docx) document with custom heading styles, tables, and callouts."
-- "Build a financial Excel spreadsheet (.xlsx) with automated XLOOKUP formulas, conditional formatting, and charts."
-- "Create a 16:9 executive presentation deck in PowerPoint (.pptx) with structured cards and speaker notes."
-- "Extract tabular data from this multi-page PDF document and output clean structured JSON."
+- "Build a RAG pipeline over our PDF handbooks in Bahasa Indonesia: ingest, chunk, embed with a multilingual model, and store in pgvector with tenant filtering."
+- "Set up Cloudflare Vectorize with Workers AI embeddings and a query Worker that filters by tenant."
+- "Our RAG answers miss product codes. Add hybrid search (full-text + vector with RRF) and a reranker, and measure recall@5 before and after."
+- "Create a golden eval set and an LLM-as-judge harness for our chatbot, and gate it in CI."
+- "Act as a machine learning expert: frame this churn prediction problem, choose a leak-free split, and build a baseline with scikit-learn."
+- "Should we fine-tune or use RAG for this use case? If fine-tuning, give a LoRA recipe and an eval plan."
+
+---
+
+## 13. engineering-principles
+Scope: KISS, Complexity Budget, Failure Modes, Pre-Coding Checklist
+
+Magic Prompts:
+- "Before we build this, run the engineering-principles checklist: do we need it, what can we delete, and how will it fail?"
+- "Review this PR for unnecessary abstraction and complexity that hasn't earned its keep."
+
+---
+
+## 14. document-master-suite
+Scope: Verified Research, Formula Checks, Q1 Manuscripts, Executive and Detailed Reports, Clean DOCX/PDF
+
+Magic Prompts:
+- "Research whether [theory] holds: find peer-reviewed evidence, verify every reference with verify_refs.py, and give me an evidence table."
+- "Check this derivation step by step with SymPy and dimensional analysis before it goes into the paper."
+- "Write a Q1-standard journal article in LaTeX from these results: IMRaD, explicit contributions, monochrome figures, verified BibTeX."
+- "Buat laporan eksekutif 2 halaman dari data ini: rekomendasi di awal, angka bersumber, tanpa warna dan kalimat yang tidak perlu."
+- "Turn this analysis into a detailed report in Word with numbered tables, an appendix of sources, and a clean reference.docx style."
+
+---
+
+## 15. android-development-suite
+Scope: Kotlin, Jetpack Compose, Material 3, Architecture, Hilt, OOP/Abstraction, Coroutines, Testing
+
+Magic Prompts:
+- "Design the architecture for this Android feature: UiState, ViewModel, repository, offline-first with Room, and Hilt modules."
+- "Review this Kotlin code for over-abstraction, singleton misuse, and SOLID violations, and simplify it."
+- "Build this screen in Compose with state hoisting, Material 3 color roles, and a tablet list-detail layout."
+- "Why does this LazyColumn recompose so much? Diagnose stability and fix it."
+- "Write ViewModel tests with fakes, runTest, and Turbine."

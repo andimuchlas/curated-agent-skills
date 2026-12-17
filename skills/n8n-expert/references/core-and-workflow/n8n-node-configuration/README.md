@@ -1,5 +1,24 @@
 # n8n Node Configuration
 
+## Contents
+- Overview
+- The Problem This Solves
+- What This Skill Teaches
+- File Structure
+- Usage Statistics
+- Tool Usage Pattern
+- Key Insights
+- Usage Examples
+- When This Skill Activates
+- Integration with Other Skills
+- Testing
+- Success Metrics
+- Coverage
+- Related Documentation
+- Version History
+- Author
+
+
 Expert guidance for operation-aware node configuration with property dependencies.
 
 ## Overview

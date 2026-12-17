@@ -5,6 +5,17 @@ description: Guides stable API and interface design. Use when designing APIs, mo
 
 # API and Interface Design
 
+## Contents
+- Overview
+- When to Use
+- Core Principles
+- REST API Patterns
+- TypeScript Interface Patterns
+- Common Rationalizations
+- Red Flags
+- Verification
+
+
 ## Overview
 
 Design stable, well-documented interfaces that are hard to misuse. Good interfaces make the right thing easy and the wrong thing hard. This applies to REST APIs, GraphQL schemas, module boundaries, component props, and any surface where one piece of code talks to another.

@@ -5,6 +5,20 @@ description: Optimizes agent context setup. Use when starting a new session, whe
 
 # Context Engineering
 
+## Contents
+- Overview
+- When to Use
+- The Context Hierarchy
+- Context Packing Strategies
+- Context Budget Management
+- MCP Integrations
+- Confusion Management
+- Anti-Patterns
+- Common Rationalizations
+- Red Flags
+- Verification
+
+
 ## Overview
 
 Feed agents the right information at the right time. Context is the single biggest lever for agent output quality — too little and the agent hallucinates, too much and it loses focus. Context engineering is the practice of deliberately curating what the agent sees, when it sees it, and how it's structured.

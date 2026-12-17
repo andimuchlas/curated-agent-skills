@@ -1,6 +1,6 @@
 ---
 name: cinematic-scroll-and-motion
-description: Comprehensive cinematic web motion and scroll storytelling suite. Covers GSAP timelines, Lenis smooth scrolling, ScrollTrigger choreography, pinned section stacks, scroll progress timelines, scrubbed visual sequences, Three.js scroll worlds, wireframe scan reveals, interactive particle trails, and frontend animation performance optimization.
+description: Comprehensive cinematic web motion and scroll storytelling suite. Covers GSAP timelines, Lenis smooth scrolling, ScrollTrigger choreography, pinned section stacks, scroll progress timelines, scrubbed visual sequences, Three.js scroll worlds, wireframe scan reveals, interactive particle trails, and frontend animation performance optimization. Use when building scroll-driven storytelling, smooth scrolling, pinned sections, GSAP/ScrollTrigger animations, or fixing janky scroll animations.
 ---
 
 # Cinematic Web Motion & Scroll Storytelling Suite

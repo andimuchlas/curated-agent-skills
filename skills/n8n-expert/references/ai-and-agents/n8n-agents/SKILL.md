@@ -5,6 +5,27 @@ description: Design n8n AI agents the right way. Use when building or editing an
 
 # n8n Agents
 
+## Contents
+- Pick the right node first
+- The sub-node pattern
+- Two non-negotiables
+- Strong defaults
+- The four tool types
+- System prompt vs tool description
+- Structured output: when and how
+- Memory: brief mental model
+- Binary and the agent boundary
+- Human review (gate destructive tools)
+- Chat agents (Slack, Discord, Teams, Telegram)
+- Persisted n8n Agents (n8n_manage_agents)
+- RAG (retrieval augmented generation)
+- Reference files
+- Anti-patterns
+- What's NOT available via the community MCP
+- Integration with other skills
+- Quick reference checklist
+
+
 The n8n AI Agent node (`@n8n/n8n-nodes-langchain.agent`) is a multi-turn LLM driver with sub-nodes for the model, memory, tools, and an optional output parser. This skill is the **deep** guide to designing agents and the LangChain family around them. For the high-level "where an agent fits in a workflow" picture, see **n8n-workflow-patterns** `ai_agent_workflow.md` — this skill goes one level down into *how to build it well*.
 
 For node-type formats: in workflow JSON the LangChain nodes use the long `@n8n/n8n-nodes-langchain.*` form (`.agent`, `.lmChatOpenAi`, `.memoryBufferWindow`, `.outputParserStructured`, `.toolWorkflow`, `.toolHttpRequest`, `.toolCode`). When you call `get_node` / `validate_node`, use the **short** form (`nodes-langchain.agent`). See **n8n-mcp-tools-expert** for the format rules.

@@ -1,5 +1,22 @@
 # Scheduled Tasks Pattern
 
+## Contents
+- Pattern Structure
+- Core Components
+- Schedule Configuration
+- Common Use Cases
+- Timezone Considerations
+- Error Handling
+- Performance Optimization
+- Monitoring & Logging
+- Testing Scheduled Workflows
+- Common Gotchas
+- Real Template Examples
+- Checklist for Scheduled Workflows
+- Advanced Patterns
+- Summary
+
+
 **Use Case**: Recurring automation workflows that run automatically on a schedule.
 
 ---

@@ -1,6 +1,6 @@
 ---
 name: security-guard-suite
-description: Comprehensive security audit, hardening, and automated penetration testing suite. Covers OWASP Top 10 vulnerabilities (SQLi, XSS, SSRF, IDOR, Broken Authentication), AI agent security (prompt injection, tool poisoning, privilege escalation), and security compliance.
+description: Comprehensive security audit, hardening, and automated penetration testing suite. Covers OWASP Top 10 vulnerabilities (SQLi, XSS, SSRF, IDOR, Broken Authentication), AI agent security (prompt injection, tool poisoning, privilege escalation), and security compliance. Use when auditing code or an API for vulnerabilities, hardening auth/input handling, reviewing an LLM agent for prompt injection, or running an authorized pentest.
 ---
 
 # Security & Penetration Testing Suite

@@ -1,5 +1,20 @@
 # Data Access Patterns - JavaScript Code Node
 
+## Contents
+- Overview
+- Pattern 1: $input.all() - Process All Items
+- Pattern 2: $input.first() - Get First Item
+- Pattern 3: $input.item - Current Item (Each Item Mode)
+- Pattern 4: $node - Reference Other Nodes
+- Critical: Webhook Data Structure
+- Choosing the Right Pattern
+- Common Mistakes
+- Advanced Patterns
+- Summary
+- Mode Performance: Why "All Items" Is Faster
+- Production Gotchas
+
+
 Comprehensive guide to accessing data in n8n Code nodes using JavaScript.
 
 ---

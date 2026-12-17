@@ -1,5 +1,20 @@
 # Operation Patterns Guide
 
+## Contents
+- Overview
+- HTTP & API Nodes
+- Communication Nodes
+- Database Nodes
+- Storage Nodes
+- Data Transformation Nodes
+- Conditional Nodes
+- AI Nodes
+- Schedule Nodes
+- Summary
+- Worked Example: Configuring HTTP Request Step by Step
+- Operation-Specific Configuration Examples
+
+
 Common node configuration patterns organized by node type and operation.
 
 ---

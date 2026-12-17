@@ -1,5 +1,22 @@
 # n8n Code JavaScript
 
+## Contents
+- Purpose
+- Activates On
+- What You'll Learn
+- File Structure
+- Coverage
+- Critical Gotchas Highlighted
+- Integration with Other Skills
+- When to Use Code Node
+- Success Metrics
+- Quick Reference
+- Related Documentation
+- Evaluations
+- Version History
+- Author
+
+
 Expert guidance for writing JavaScript code in n8n Code nodes.
 
 ---

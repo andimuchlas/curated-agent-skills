@@ -5,6 +5,27 @@ description: Conducts multi-axis code review. Use before merging any change. Use
 
 # Code Review and Quality
 
+## Contents
+- Overview
+- When to Use
+- The Five-Axis Review
+- Structural Remedies
+- Change Sizing
+- Change Descriptions
+- Review Process
+- Multi-Model Review Pattern
+- Dead Code Hygiene
+- Review Speed
+- Handling Disagreements
+- Honesty in Review
+- Dependency Discipline
+- The Review Checklist
+- See Also
+- Common Rationalizations
+- Red Flags
+- Verification
+
+
 ## Overview
 
 Multi-dimensional code review with quality gates. Every change gets reviewed before merge — no exceptions. Review covers five axes: correctness, readability, architecture, security, and performance.

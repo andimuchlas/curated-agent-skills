@@ -5,6 +5,19 @@ description: Build cursor-following spotlight reveals that expose a second align
 
 # Reveal Hover Effect
 
+## Contents
+- Core Contract
+- Motion Defaults
+- Markup
+- CSS Mask
+- Eased Pointer Tracking
+- Optional Grid Parallax
+- Nested Glass or Refraction Cards
+- Touch and Accessibility
+- Performance Rules
+- Quick Checks
+
+
 ## Core Contract
 
 1. Prepare two images with identical dimensions, composition, crop, and focal point.

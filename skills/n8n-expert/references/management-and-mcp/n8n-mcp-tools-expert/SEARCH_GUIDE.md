@@ -1,5 +1,17 @@
 # Node Discovery Tools Guide
 
+## Contents
+- search_nodes (START HERE!)
+- get_node (UNIFIED NODE INFORMATION)
+- get_node Modes
+- Additional Parameters
+- Common Workflow: Finding & Configuring
+- Quick Comparison
+- nodeType Format (CRITICAL!)
+- Examples
+- Related
+
+
 Complete guide for finding and understanding n8n nodes.
 
 ---

@@ -5,6 +5,21 @@ description: "Write JavaScript or Python for the n8n Custom Code Tool (@n8n/n8n-
 
 # n8n Custom Code Tool
 
+## Contents
+- ⚠️ This is NOT the Code node
+- Quick Start
+- The Two Input Modes
+- Return Format
+- Tool Name and Description
+- Top Errors and Fixes
+- What's NOT Available in the Sandbox
+- When to Use Code Tool vs Alternatives
+- Complete Working Example
+- Integration with Other Skills
+- Quick Reference Checklist
+- Additional Resources
+
+
 Expert guidance for writing code inside `@n8n/n8n-nodes-langchain.toolCode` — the tool an AI Agent can invoke, **not** the regular workflow Code node.
 
 ---

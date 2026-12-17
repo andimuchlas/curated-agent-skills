@@ -1,6 +1,6 @@
 ---
 name: game-development-suite
-description: Comprehensive Three.js and web game development suite. Covers isometric action RPG loop architecture, combat mechanics (hitboxes, frame data, counters), enemy AI state machines, monster rigging, procedural levels, map editor, fog of war, particle VFX, audio feedback, mobile controls, and performance optimization.
+description: Comprehensive Three.js and web game development suite. Covers isometric action RPG loop architecture, combat mechanics (hitboxes, frame data, counters), enemy AI state machines, monster rigging, procedural levels, map editor, fog of war, particle VFX, audio feedback, mobile controls, and performance optimization. Use when building a browser game with Three.js, including combat, enemy AI, level generation, VFX, mobile controls, or game performance.
 ---
 
 # Three.js & Web Game Development Suite

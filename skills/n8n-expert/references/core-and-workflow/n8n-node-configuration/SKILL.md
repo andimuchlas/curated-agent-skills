@@ -5,6 +5,24 @@ description: Operation-aware node configuration guidance. Use when configuring n
 
 # n8n Node Configuration
 
+## Contents
+- Configuration Philosophy
+- Core Concepts
+- Configuration Workflow
+- get_node Detail Levels
+- Property Dependencies Deep Dive
+- Common Node Patterns
+- Operation-Specific Configuration
+- Handling Conditional Requirements
+- Node-Specific Configuration Notes
+- Configuration Anti-Patterns
+- Surgical Field Edits with patchNodeField
+- Best Practices
+- Silent-Failure Gotchas by Node Family
+- Detailed References
+- Summary
+
+
 Expert guidance for operation-aware node configuration with property dependencies.
 
 ---

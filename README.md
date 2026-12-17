@@ -1,6 +1,6 @@
 # curated-skills
 
-> A high-performance, consolidated, and production-tested suite of 12 Super-Skills for Google Antigravity (agy), Claude Code, OpenAI Codex, and modern agentic AI coding assistants.
+> A high-performance, consolidated, and production-tested suite of 15 Super-Skills for Google Antigravity (agy), Claude Code, OpenAI Codex, and modern agentic AI coding assistants.
 
 ---
 
@@ -8,14 +8,14 @@
 
 Most public skills collections suffer from "micro-skill bloat" -- hundreds of tiny, fragmented folders that flood your prompt context window, burn token limits, and cause decision paralysis for the AI.
 
-This repository consolidates over 140 modular skills into 12 comprehensive Super-Skills:
-- Zero Context Bloat: Your agent only loads 12 top-level skills into its index, saving up to 75% of context tokens.
+This repository consolidates over 140 modular skills into 15 comprehensive Super-Skills:
+- Zero Context Bloat: Your agent only loads 15 top-level skills into its index, saving up to 75% of context tokens.
 - 100% Capabilities Preserved: Every shader, React component, script, and reference document is preserved in the respective references/ directory.
 - Instant Routing: Each Super-Skill includes an intelligent master catalog that routes tasks directly to the right recipe.
 
 ---
 
-## The 12 Super-Skills Architecture
+## The 15 Super-Skills Architecture
 
 | # | Super-Skill | Scope & Sub-Modules | Primary Use Cases |
 | :-: | :--- | :---: | :--- |
@@ -29,8 +29,19 @@ This repository consolidates over 140 modular skills into 12 comprehensive Super
 | 8 | n8n-expert | 15 Modules | Production n8n engineering: advanced workflow patterns, custom JS/Python nodes, AI agent memory/tools, and multi-instance MCP orchestration. |
 | 9 | security-guard-suite | 4 Modules | Comprehensive security: codebase audits, input hardening, LLM prompt injection defenses, tool poisoning protection, and web penetration testing. |
 | 10 | data-and-visualization-suite | 8 Modules | Data & graphics: SQL query translation, PostgreSQL indexing/plans, CSV statistics, D3.js SVG charts, Canvas posters, and Excalidraw schemas. |
-| 11 | automation-and-integrations | 10 Modules | External toolchain: Blender 3D MCP automation, Playwright browser automation, MCP server building, Telegram bots, and Vercel deployments. |
-| 12 | document-master-suite | 4 Modules | Programmatic generation and parsing for Microsoft Word (.docx), Excel financial sheets (.xlsx), PowerPoint slides (.pptx), and PDF OCR/manipulation. |
+| 11 | automation-and-integrations | 9 Modules | External toolchain: Blender 3D MCP automation, Playwright browser automation, MCP server building, Telegram bots, Vercel deployments, Google Workspace, research, and changelogs. |
+| 12 | ai-engineering-suite | 11 Modules | RAG pipelines (ingestion, chunking, embeddings, pgvector/Qdrant/Cloudflare Vectorize, hybrid retrieval, reranking, evaluation), LLM apps (prompting, structured output, agents, production), and ML (workflow, training, LoRA fine-tuning, MLOps). |
+| 13 | engineering-principles | 1 Module | Core engineering principles and pre-coding checklist (KISS, complexity budget, failure modes, delete before adding). Applies across all other skills. |
+| 14 | document-master-suite | 8 Modules | Research and documents without AI slop: verified sources (DOI/retraction/quartile checks script), formula verification, Q1 journal manuscripts with LaTeX, executive and detailed reports, monochrome DOCX/PDF production via Pandoc. |
+| 15 | android-development-suite | 9 Modules | Native Android with Kotlin and Jetpack Compose: Compose UI patterns, Material 3, adaptive and accessible UX, performance, app architecture, Hilt DI, OOP/abstraction/singletons, coroutines and data, testing. |
+
+> `document-master-suite` was rebuilt from stubs into a research and report-writing suite. For spreadsheets and slide decks, use dedicated xlsx/pptx skills if your agent has them.
+
+---
+
+## Validation
+
+`python scripts/validate.py` runs in CI on every push. It checks frontmatter (name matches folder, description says when to use the skill), catalog paths, stub references, broken relative links, absolute local paths, and that long reference files have a Contents section.
 
 ---
 
@@ -116,7 +127,7 @@ cp -r skills/* ~/.codex/skills/
 
 ## Prompt Cheatsheet
 
-For ready-to-use prompt examples, trigger phrases, and practical recipes for each of the 12 Super-Skills, see [CHEATSHEET.md](CHEATSHEET.md).
+For ready-to-use prompt examples, trigger phrases, and practical recipes for each of the 15 Super-Skills, see [CHEATSHEET.md](CHEATSHEET.md).
 
 ---
 

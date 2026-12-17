@@ -1,5 +1,28 @@
 # Telegram Bot API - Complete Types Reference
 
+## Contents
+- Core Types
+- Message Type
+- MessageEntity
+- Keyboard & Reply Markup Types
+- Media Types
+- Chat Member Types
+- Callback & Inline Query Types
+- Payment Types
+- Reaction Types
+- Forum Topic Types
+- Business Types
+- Gift Types (Bot API 9.3-9.4)
+- Paid Media Types
+- Checklist Types (Bot API 9.2)
+- Giveaway Types
+- Background Types
+- Passport Types
+- Web App Types
+- Service Message Types
+- Response Format
+
+
 > Based on Bot API 9.4 (February 2026). All types are JSON-serialized objects.
 
 ---

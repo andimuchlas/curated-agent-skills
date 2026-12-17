@@ -5,6 +5,23 @@ description: Drives development with tests using the red-green-refactor loop. Us
 
 # Test-Driven Development
 
+## Contents
+- Overview
+- When to Use
+- Discover the Stack First
+- The TDD Cycle
+- The Prove-It Pattern (Bug Fixes)
+- The Test Pyramid
+- Writing Good Tests
+- Test Anti-Patterns to Avoid
+- Browser Testing with DevTools
+- When to Use Subagents for Testing
+- See Also
+- Common Rationalizations
+- Red Flags
+- Verification
+
+
 ## Overview
 
 Write a failing test before writing the code that makes it pass. For bug fixes, reproduce the bug with a test before attempting a fix. Tests are proof — "seems right" is not done. A codebase with good tests is an AI agent's superpower; a codebase without tests is a liability.

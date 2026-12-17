@@ -1,5 +1,27 @@
 # Telegram Bot API - Complete Methods Reference
 
+## Contents
+- Getting Updates
+- Bot Identity & Commands
+- Sending Messages
+- Message Operations
+- Chat Management
+- Forum Topics
+- Inline Mode
+- Callback Queries & Web Apps
+- Payments
+- Stickers
+- Games
+- Gifts & Boosts
+- Suggested Posts (Channel Direct Messages)
+- Checklists
+- Stories
+- Giveaways
+- Passport
+- File Handling
+- Profile Audio
+
+
 > Based on Bot API 9.4 (February 2026). Base URL: `https://api.telegram.org/bot<token>/METHOD_NAME`
 
 ---

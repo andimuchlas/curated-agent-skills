@@ -1,5 +1,18 @@
 # Built-in Functions - JavaScript Code Node
 
+## Contents
+- Overview
+- 0. Sandbox Restrictions (Critical)
+- 1. this.helpers.httpRequest() - HTTP Requests
+- 2. DateTime (Luxon) - Date & Time Operations
+- 3. $jmespath() - JSON Querying
+- 4. $getWorkflowStaticData() - Persistent Storage
+- 5. Standard JavaScript Globals
+- 6. Available Node.js Modules
+- What's NOT Available
+- Summary
+
+
 Complete reference for n8n's built-in JavaScript functions and helpers.
 
 ---

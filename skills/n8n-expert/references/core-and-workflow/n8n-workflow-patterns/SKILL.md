@@ -5,6 +5,26 @@ description: Proven workflow architectural patterns from real n8n workflows. Use
 
 # n8n Workflow Patterns
 
+## Contents
+- The 6 Core Patterns
+- Pattern Selection Guide
+- Common Workflow Components
+- Workflow Creation Checklist
+- Workflow lifecycle: validate, verify, test before activating
+- Data Flow Patterns
+- Batch Processing Pattern
+- Performance on the hot path
+- Integration-Specific Gotchas
+- Common Gotchas
+- Integration with Other Skills
+- Pattern Statistics
+- Quick Start Examples
+- Detailed Pattern Files
+- Real Template Examples
+- Best Practices
+- Summary
+
+
 Proven architectural patterns for building n8n workflows.
 
 ---

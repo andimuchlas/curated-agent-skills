@@ -5,6 +5,21 @@ description: Prepares production launches. Use when preparing to deploy to produ
 
 # Shipping and Launch
 
+## Contents
+- Overview
+- When to Use
+- The Pre-Launch Checklist
+- Feature Flag Strategy
+- Staged Rollout
+- Monitoring and Observability
+- Error Budget Release Gate
+- Rollback Strategy
+- See Also
+- Common Rationalizations
+- Red Flags
+- Verification
+
+
 ## Overview
 
 Ship with confidence. The goal is not just to deploy — it's to deploy safely, with monitoring in place, a rollback plan ready, and a clear understanding of what success looks like. Every launch should be reversible, observable, and incremental.

@@ -1,5 +1,16 @@
 # Error Catalog
 
+## Contents
+- Error Types Overview
+- Errors (Must Fix)
+- Warnings (Should Fix)
+- Auto-Sanitization Fixes
+- patchNodeField Errors
+- Auto-Sanitization: What It CANNOT Fix
+- Recovery Patterns
+- Summary
+
+
 Comprehensive catalog of n8n validation errors with real examples and fixes.
 
 ---

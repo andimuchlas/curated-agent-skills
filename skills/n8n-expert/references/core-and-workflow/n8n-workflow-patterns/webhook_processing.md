@@ -1,5 +1,21 @@
 # Webhook Processing Pattern
 
+## Contents
+- Pattern Structure
+- Core Components
+- Common Use Cases
+- Webhook Data Structure
+- Authentication & Security
+- Response Modes
+- Error Handling
+- Testing Webhooks
+- Performance Considerations
+- Common Gotchas
+- Real Template Examples
+- Checklist for Webhook Workflows
+- Summary
+
+
 **Use Case**: Receive HTTP requests from external systems and process them instantly.
 
 ---
@@ -541,5 +557,5 @@ Use `search_templates({query: "webhook"})` to find more!
 **Pattern**: Webhook → Validate → Transform → Action → Response
 
 **Related**:
-- [n8n Expression Syntax](../../n8n-expression-syntax/SKILL.md) - Accessing webhook data correctly
+- [n8n Expression Syntax](../n8n-expression-syntax/SKILL.md) - Accessing webhook data correctly
 - [http_api_integration.md](http_api_integration.md) - Making HTTP requests in response

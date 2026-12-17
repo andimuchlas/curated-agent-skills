@@ -5,6 +5,18 @@ description: Create a globe-like 3D particle visualization with a dense luminous
 
 # Globe Particles
 
+## Contents
+- Scope
+- Visual Target
+- HTML And CSS
+- Particle Shader
+- Three.js Recipe
+- Tuning Knobs
+- Taste Rules
+- Avoid
+- Quick Checks
+
+
 ## Scope
 - Apply only to a globe-like 3D particle visualization.
 - Do not change full page layout, copy, or unrelated motion systems.

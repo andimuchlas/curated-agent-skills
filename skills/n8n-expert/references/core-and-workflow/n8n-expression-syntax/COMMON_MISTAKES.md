@@ -1,5 +1,27 @@
 # Common n8n Expression Mistakes
 
+## Contents
+- 1. Missing Curly Braces
+- 2. Webhook Body Access
+- 3. Spaces in Field Names
+- 4. Spaces in Node Names
+- 5. Incorrect Node Reference Case
+- 6. Double Wrapping
+- 7. Array Access with Dots
+- 8. Using Expressions in Code Nodes
+- 9. Missing Quotes in $node Reference
+- 10. Incorrect Property Path
+- 11. Using = Prefix Outside JSON
+- 12. Expressions in Webhook Path
+- 13. Forgetting .json in $node Reference
+- 14. Template Literals & Concatenation Outside `{{ }}`
+- 15. Empty Expression Brackets
+- 16. JMESPath String in Double Quotes
+- 17. Runtime Error Hidden as `null`
+- Quick Reference Table
+- Debugging Process
+
+
 Complete catalog of expression errors with explanations and fixes.
 
 ---

@@ -1,5 +1,25 @@
 # Workflow Management Tools Guide
 
+## Contents
+- Tool Availability
+- n8n_create_workflow
+- n8n_update_partial_workflow (MOST USED!)
+- n8n_deploy_template (QUICK START!)
+- n8n_workflow_versions (VERSION CONTROL)
+- n8n_test_workflow (RUNNING WORKFLOWS)
+- n8n_manage_credentials (CREDENTIAL MANAGEMENT)
+- n8n_audit_instance (SECURITY AUDIT)
+- n8n_validate_workflow (by ID)
+- n8n_get_workflow
+- n8n_executions (EXECUTION MANAGEMENT)
+- n8n_evaluations (EVALUATION TEST RUNS)
+- n8n_manage_folders (FOLDER MANAGEMENT)
+- Workflow Lifecycle
+- Common Patterns from Telemetry
+- Best Practices
+- Summary
+
+
 Complete guide for creating, updating, and managing n8n workflows.
 
 ---

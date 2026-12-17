@@ -1,6 +1,6 @@
 ---
 name: flutter-dart-toolkit
-description: Comprehensive Flutter and Dart engineering suite. Architecture best practices, responsive layouts, layout bug fixing, routing, testing, mocking, runtime error diagnosis, CLI apps, FFI interop, package conflict resolution, and static analysis.
+description: Comprehensive Flutter and Dart engineering suite. Architecture best practices, responsive layouts, layout bug fixing, routing, testing, mocking, runtime error diagnosis, CLI apps, FFI interop, package conflict resolution, and static analysis. Use when writing, testing, or debugging Flutter/Dart code, fixing layout overflow or runtime errors, resolving pub dependency conflicts, or using FFI.
 ---
 
 # Flutter & Dart Engineering Suite

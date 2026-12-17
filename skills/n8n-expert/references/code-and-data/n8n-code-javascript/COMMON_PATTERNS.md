@@ -1,5 +1,22 @@
 # Common Patterns - JavaScript Code Node
 
+## Contents
+- Overview
+- Pattern 1: Multi-Source Data Aggregation
+- Pattern 2: Regex Filtering & Pattern Matching
+- Pattern 3: Markdown Parsing & Structured Data Extraction
+- Pattern 4: JSON Comparison & Validation
+- Pattern 5: CRM Data Transformation
+- Pattern 6: Release Information Processing
+- Pattern 7: Array Transformation with Context
+- Pattern 8: Slack Block Kit Formatting
+- Pattern 9: Top N Filtering & Ranking
+- Pattern 10: String Aggregation & Reporting
+- Choosing the Right Pattern
+- Summary
+- Best Practices
+
+
 Production-tested patterns for n8n Code nodes. These patterns are proven in real workflows.
 
 ---

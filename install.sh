@@ -96,6 +96,14 @@ manage_target() {
       count=$((count + 1))
     fi
   done
+  # Remove dangling symlinks left behind by skills that were deleted from this repo.
+  for link in "${target_dir}"/*; do
+    if [ -L "${link}" ] && [ ! -e "${link}" ] && [[ "$(readlink "${link}")" == "${SOURCE_DIR}"/* ]]; then
+      rm "${link}"
+      echo "Pruned stale link: $(basename "${link}")"
+    fi
+  done
+
   echo "Successfully configured ${count} Super-Skills for ${tool_name}."
   echo ""
 }

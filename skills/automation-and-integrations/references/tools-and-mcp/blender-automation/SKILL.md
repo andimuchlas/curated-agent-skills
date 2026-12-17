@@ -272,9 +272,9 @@ def configure_render_engine(engine='EEVEE_NEXT', samples=64, resolution=(1920, 1
 
 ## 8. Reference Modules & Detailed Guides
 
-- [**Blender MCP Tool Integration**](file:///home/andim/.gemini/config/skills/blender-automation/references/blender-mcp-integration.md): Tool reference for core execution, PolyHaven, Sketchfab, and Generative 3D AI.
-- [**Procedural Modeling Recipes**](file:///home/andim/.gemini/config/skills/blender-automation/references/procedural-modeling-recipes.md): Terrain, low-poly foliage, studio backdrop, and modular sci-fi panels.
-- [**Procedural Geometry Nodes Recipes**](file:///home/andim/.gemini/config/skills/blender-automation/references/geometry-nodes-recipes.md): Scattering instances on surfaces, procedural cables, and modular grid arrays.
-- [**Shader Node Library**](file:///home/andim/.gemini/config/skills/blender-automation/references/shader-node-library.md): Brushed metals, neon emission, and procedural marble shaders.
-- [**Game-Ready Export Pipeline**](file:///home/andim/.gemini/config/skills/blender-automation/references/game-engine-export-pipeline.md): Mesh hygiene checks, smart UV unwrapping, LOD generation, and glTF/FBX export scripts.
-- [**Physics & Simulation Recipes**](file:///home/andim/.gemini/config/skills/blender-automation/references/physics-and-simulation.md): Rigid body dynamics, procedural cloth draping, and keyframe baking.
+- [**Blender MCP Tool Integration**](references/blender-mcp-integration.md): Tool reference for core execution, PolyHaven, Sketchfab, and Generative 3D AI.
+- [**Procedural Modeling Recipes**](references/procedural-modeling-recipes.md): Terrain, low-poly foliage, studio backdrop, and modular sci-fi panels.
+- [**Procedural Geometry Nodes Recipes**](references/geometry-nodes-recipes.md): Scattering instances on surfaces, procedural cables, and modular grid arrays.
+- [**Shader Node Library**](references/shader-node-library.md): Brushed metals, neon emission, and procedural marble shaders.
+- [**Game-Ready Export Pipeline**](references/game-engine-export-pipeline.md): Mesh hygiene checks, smart UV unwrapping, LOD generation, and glTF/FBX export scripts.
+- [**Physics & Simulation Recipes**](references/physics-and-simulation.md): Rigid body dynamics, procedural cloth draping, and keyframe baking.

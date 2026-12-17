@@ -5,6 +5,24 @@ description: Add and tune animated liquid-metal WebGL borders with the React `me
 
 # Liquid Metal Border
 
+## Contents
+- Core Contract
+- Inspect Before Editing
+- Install and Import
+- Baseline Button
+- Active-State Pattern
+- Static Border and Card Pattern
+- Complete Customization Surface
+- Tuning Defaults
+- Sizing and Radius
+- Proximity Reflections
+- Accessibility and Motion
+- Performance
+- Verification
+- Failure Diagnosis
+- Handoff
+
+
 ## Core Contract
 
 1. Use `metal-fx` in React 18 or newer.

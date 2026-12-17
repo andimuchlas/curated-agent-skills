@@ -1,5 +1,22 @@
 # Configuration Validation Tools Guide
 
+## Contents
+- Validation Philosophy
+- validate_node (UNIFIED VALIDATION)
+- Validation Profiles
+- Validation Response
+- validate_workflow (STRUCTURE VALIDATION)
+- Validation Loop Pattern
+- Auto-Sanitization System
+- n8n_autofix_workflow (AUTO-FIX TOOL)
+- Binary vs Unary Operators
+- Handling Validation Errors
+- Best Practices
+- Example: Complete Validation Workflow
+- Summary
+- Common Mistakes (Full Deep-Dive)
+
+
 Complete guide for validating node configurations and workflows.
 
 ---

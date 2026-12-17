@@ -1,6 +1,6 @@
 ---
 name: software-engineering-suite
-description: Complete senior software engineering workflow playbook. Covers system architecture, API contracts, spec-driven development, test-driven development (TDD), systematic 5-step debugging, code quality reviews, CI/CD pipelines, observability, performance optimization, and quality constraints.
+description: Complete senior software engineering workflow playbook. Covers system architecture, API contracts, spec-driven development, test-driven development (TDD), systematic 5-step debugging, code quality reviews, CI/CD pipelines, observability, performance optimization, and quality constraints. Use when planning, specifying, implementing, testing, debugging, reviewing, or shipping code, or designing APIs, CI/CD, observability, or migrations.
 ---
 
 # Senior Software Engineering Suite
@@ -8,6 +8,8 @@ description: Complete senior software engineering workflow playbook. Covers syst
 A disciplined engineering playbook encoding the workflows, quality gates, and architectural principles followed by senior software engineers.
 
 When designing, testing, debugging, or reviewing code, locate the corresponding topic in `references/<category>/<topic>/SKILL.md`.
+
+Core principles (KISS, complexity budget, failure modes, pre-coding checklist) live in the standalone `engineering-principles` skill; apply them to every topic below.
 
 ---
 

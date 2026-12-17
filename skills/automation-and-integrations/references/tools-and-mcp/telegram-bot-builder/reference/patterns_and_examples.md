@@ -1,5 +1,16 @@
 # Telegram Bot - Implementation Patterns & Examples
 
+## Contents
+- Node.js Patterns
+- Python Patterns
+- Architecture Patterns
+- Deployment Patterns
+- Telegram Payments (Stars)
+- Inline Mode
+- Security Best Practices
+- Common Gotchas
+
+
 > Production-ready patterns for Node.js and Python Telegram bots.
 
 ---

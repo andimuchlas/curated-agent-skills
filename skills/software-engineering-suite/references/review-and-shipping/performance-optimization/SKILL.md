@@ -5,6 +5,17 @@ description: Optimizes application performance across frontend, backend, queries
 
 # Performance Optimization
 
+## Contents
+- Overview
+- When to Use
+- Core Web Vitals Targets
+- The Optimization Workflow
+- See Also
+- Common Rationalizations
+- Red Flags
+- Verification
+
+
 ## Overview
 
 Measure before optimizing. Performance work without measurement is guessing — and guessing leads to premature optimization that adds complexity without improving what matters. Profile first, identify the actual bottleneck, fix it, measure again. Optimize only what measurements prove matters.

@@ -5,6 +5,27 @@ description: Create premium cinematic web motion systems with GSAP, ScrollTrigge
 
 # Cinematic GSAP Lenis Motion System
 
+## Contents
+- Use When
+- Motion Taste
+- Base Tokens
+- Setup
+- Markup API
+- CSS Foundation
+- Staggered Text Reveals
+- Scroll Reveals
+- Clip Image Reveals
+- Parallax Motion
+- Pinned Scroll Sections
+- Premium Hover Interactions
+- Custom Cursor
+- Mouse-Reactive Layers
+- Choreography Rules
+- Performance Rules
+- Init Order
+- QA Checklist
+
+
 ## Use When
 - The site needs a full premium motion language, not one isolated animation.
 - Smooth scrolling, scroll reveals, pinned scenes, parallax, hover motion, and cursor behavior should feel connected.

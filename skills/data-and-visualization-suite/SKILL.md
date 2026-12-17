@@ -1,6 +1,6 @@
 ---
 name: data-and-visualization-suite
-description: Comprehensive data processing, database operations, and visualization suite. Covers PostgreSQL queries, execution plans, SQL translation, CSV data analysis, interactive D3.js charts, HTML5 Canvas infographics, Excalidraw architectural diagrams, and interactive web widgets.
+description: Comprehensive data processing, database operations, and visualization suite. Covers PostgreSQL queries, execution plans, SQL translation, CSV data analysis, interactive D3.js charts, HTML5 Canvas infographics, Excalidraw architectural diagrams, and interactive web widgets. Use when writing or optimizing SQL, reading Postgres EXPLAIN plans, profiling a CSV, building a D3 chart, drawing an Excalidraw diagram, or making an HTML slide deck or single-file interactive artifact.
 ---
 
 # Data Engineering & Visualization Suite
