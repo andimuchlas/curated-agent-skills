@@ -1,11 +1,11 @@
 ---
 name: design-and-ui-systems
-description: Comprehensive UI design, typography, layout, and visual craft suite. Covers anti-AI slop quality gates, Awwwards-quality web aesthetics, Tailwind CSS component patterns, design tokens, brand guidelines, glassmorphism, skeuomorphism, and high-converting landing pages. Use when designing or reviewing a web UI, landing page, design tokens, typography, or Tailwind components, or when output looks generic or AI-made. For native Android (Compose, Material 3) use android-development-suite; for Flutter use flutter-dart-toolkit.
+description: Comprehensive UI design, typography, layout, and visual craft suite. Covers anti-AI slop quality gates, Awwwards-quality web aesthetics, Tailwind CSS component patterns, design tokens, brand guidelines, glassmorphism, skeuomorphism, high-converting landing pages, and platform-aware mobile app UI/UX (iOS and Android flows, navigation, touch targets, states, prototypes). Use when designing or reviewing a web UI, landing page, mobile app screen or flow, design tokens, typography, or Tailwind components, or when output looks generic or AI-made. For implementing native Android (Compose, Material 3) use android-development-suite; for Flutter use flutter-dart-toolkit.
 ---
 
 # Premium UI Design & Aesthetics Suite
 
-A design framework dedicated to creating bespoke, distinctive, and accessible web interfaces while eliminating generic AI-generated clichés.
+A design framework dedicated to creating bespoke, distinctive, and accessible web and mobile interfaces while eliminating generic AI-generated clichés.
 
 When styling, designing, or auditing UI components, locate the corresponding topic in `references/<category>/<topic>/SKILL.md`.
 
@@ -38,3 +38,8 @@ When styling, designing, or auditing UI components, locate the corresponding top
 | **framed-grid-layout** | `surfaces-and-pages/framed-grid-layout` | Precision hairline grid boundaries, L-shaped corner brackets, and structured editorial sections. |
 | **landing-page** | `surfaces-and-pages/landing-page` | High-converting single-offer SaaS landing page structure, narrative arc, and copywriting. |
 | **pricing-page** | `surfaces-and-pages/pricing-page` | High-converting pricing tables, plan comparison matrices, feature checklists, and FAQs. |
+
+### 4. Mobile Apps (`references/mobile-apps/`)
+| Topic | Subpath | Description |
+| :--- | :--- | :--- |
+| **mobile-app-ui-design** | `mobile-apps/mobile-app-ui-design` | iOS and Android app UI/UX: flows, navigation patterns, thumb reach and touch targets, safe areas, type scaling, forms, states, onboarding and permissions, accessibility, HTML prototypes, and platform conventions. |

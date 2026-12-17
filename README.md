@@ -12,12 +12,12 @@ Measured with `python scripts/token_report.py` (estimate: characters / 4):
 
 | What is loaded | When | Tokens |
 | :--- | :--- | ---: |
-| Skill index (16 suite descriptions) | every session | ~2,100 |
-| Same topics installed as 201 separate skills | every session | ~20,700 |
-| Index + one suite catalog + one median topic | a typical task | ~4,600 |
+| Skill index (16 suite descriptions) | every session | ~2,200 |
+| Same topics installed as 201 separate skills | every session | ~20,800 |
+| Index + one suite catalog + one median topic | a typical task | ~4,750 |
 | Every .md file in the repo | never at once | ~750,000 |
 
-The index is about 90% smaller than the flat layout. The cost is one extra read (the suite catalog) when a topic is needed.
+The index is about 89% smaller than the flat layout. The cost is one extra read (the suite catalog) when a topic is needed.
 
 ---
 
@@ -27,7 +27,7 @@ The index is about 90% smaller than the flat layout. The cost is one extra read 
 | :-: | :--- | :---: | :--- |
 | 1 | game-development-suite | 19 | Three.js browser games: ARPG loop, combat hitboxes, enemy AI, rigging, procedural levels, map editor, particle VFX, and mobile touch. |
 | 2 | software-engineering-suite | 22 | Senior engineering workflow: spec-first planning, TDD (Red-Green-Refactor), 5-step systematic debugging, architecture reviews, CI/CD, and constraints. |
-| 3 | design-and-ui-systems | 14 | Modern UI craft: anti-AI slop quality gates, Awwwards aesthetics, Tailwind component recipes, theme tokens, glassmorphism, and landing pages. |
+| 3 | design-and-ui-systems | 15 | Modern UI craft: anti-AI slop quality gates, Awwwards aesthetics, Tailwind component recipes, theme tokens, glassmorphism, landing pages, and iOS/Android mobile app UI/UX. |
 | 4 | creative-ui-effects | 31 | Micro-interactions & shaders: liquid metal borders, dither backgrounds, cursor ripples, gooey blobs, progressive blurs, and kinetic text reveals. |
 | 5 | cinematic-scroll-and-motion | 13 | Smooth web motion: Lenis smooth scroll, GSAP timelines, ScrollTrigger scrollytelling, interactive particle trails, and 60fps jank optimization. |
 | 6 | threejs-world-builder | 14 | 3D outdoor scenes: Gerstner ocean water, procedural heightfield terrain, weather/seasons, sun light shafts, and Retina rendering. |
@@ -35,7 +35,7 @@ The index is about 90% smaller than the flat layout. The cost is one extra read 
 | 8 | n8n-expert | 15 | n8n: advanced workflow patterns, custom JS/Python nodes, AI agent memory/tools, and multi-instance MCP orchestration. |
 | 9 | security-guard-suite | 4 | Security: codebase audits, input hardening, LLM prompt injection defenses, tool poisoning protection, and web penetration testing. |
 | 10 | data-and-visualization-suite | 8 | Data & graphics: SQL query translation, PostgreSQL indexing/plans, CSV statistics, D3.js SVG charts, Canvas posters, and Excalidraw schemas. |
-| 11 | automation-and-integrations | 9 | External toolchain: Blender 3D MCP automation, Playwright browser automation, MCP server building, Telegram bots, Vercel deployments, Google Workspace, research, and changelogs. |
+| 11 | automation-and-integrations | 8 | External toolchain: Blender 3D MCP automation, Playwright browser automation, MCP server building, Telegram bots, Vercel deployments, Google Workspace, research, and changelogs. |
 | 12 | ai-engineering-suite | 11 | RAG pipelines (ingestion, chunking, embeddings, pgvector/Qdrant/Cloudflare Vectorize, hybrid retrieval, reranking, evaluation), LLM apps (prompting, structured output, agents, production), and ML (workflow, training, LoRA fine-tuning, MLOps). |
 | 13 | engineering-principles | 1 | Core engineering principles and pre-coding checklist (KISS, complexity budget, failure modes, delete before adding). Applies across all other skills. |
 | 14 | document-master-suite | 8 | Research and documents without AI slop: verified sources (DOI/retraction/quartile checks script), formula verification, Q1 journal manuscripts with LaTeX, executive and detailed reports, monochrome DOCX/PDF production via Pandoc. |

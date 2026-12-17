@@ -30,7 +30,7 @@ Locate the topic and read `references/<category>/<topic>/SKILL.md`.
 | **concurrency-and-data** | `architecture-and-design/concurrency-and-data` | Coroutines, structured concurrency, Flow/StateFlow, lifecycle-aware collection, Room, DataStore, Retrofit, WorkManager. |
 | **android-testing** | `architecture-and-design/android-testing` | Unit tests with fakes, coroutine tests, Turbine, Compose UI tests, Hilt tests, screenshot tests. |
 
-**Related:** UI aesthetics and anti-slop review → `design-and-ui-systems`. General engineering principles → `engineering-principles`. Security → `security-guard-suite`.
+**Related:** UI aesthetics, anti-slop review, and platform-neutral mobile UX design (flows, navigation choice, prototypes) → `design-and-ui-systems`. General engineering principles → `engineering-principles`. Security → `security-guard-suite`.
 
 ---
 

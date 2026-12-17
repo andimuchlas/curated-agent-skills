@@ -1,6 +1,6 @@
 ---
 name: automation-and-integrations
-description: Tool integration, automation, and research suite. Covers Blender 3D MCP automation, Playwright browser sessions, MCP server building, Telegram bot engineering, Vercel deployments, Google Workspace automation, deep research, changelogs, and mobile UI design. Use when automating Blender or a browser, building an MCP server or Telegram bot, deploying to Vercel, scripting Gmail/Drive/Sheets, running multi-source web research (technology, vendor, or market comparisons), or generating release notes. For journal-grade evidence and academic writing use document-master-suite.
+description: Tool integration, automation, and research suite. Covers Blender 3D MCP automation, Playwright browser sessions, MCP server building, Telegram bot engineering, Vercel deployments, Google Workspace automation, deep research, and changelogs. Use when automating Blender or a browser, building an MCP server or Telegram bot, deploying to Vercel, scripting Gmail/Drive/Sheets, running multi-source web research (technology, vendor, or market comparisons), or generating release notes. For journal-grade evidence and academic writing use document-master-suite.
 ---
 
 # Automation & Integrations Suite
@@ -23,9 +23,8 @@ When integrating external tools or automating tasks, locate the corresponding to
 | **vercel-deployments** | `tools-and-mcp/vercel-deployments` | Vercel deployments, Edge functions, preview environments, environment variables, and CDN caching. |
 | **google-workspace-suite** | `tools-and-mcp/google-workspace-suite` | Automating Gmail, Google Drive, Docs, Sheets, and Slides workflows via APIs. |
 
-### 2. Research, Mobile & Prompts (`references/prompts-and-research/`)
+### 2. Research & Prompts (`references/prompts-and-research/`)
 | Topic | Subpath | Description |
 | :--- | :--- | :--- |
 | **deep-research** | `prompts-and-research/deep-research` | Multi-source web research: technology, vendor, and market comparisons with confidence levels. For peer-reviewed evidence, literature reviews, and citations use document-master-suite (research/literature-review). |
-| **mobile-app-ui-design** | `prompts-and-research/mobile-app-ui-design` | Mobile app UI/UX design: onboarding flows, tab bars, mobile navigation, and visual prototypes. |
 | **changelog-generator** | `prompts-and-research/changelog-generator` | Analyzing git commits and PR histories to produce polished user-facing release notes. |

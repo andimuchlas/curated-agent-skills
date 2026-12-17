@@ -29,13 +29,14 @@ Magic Prompts:
 ---
 
 ## 3. design-and-ui-systems
-Scope: Anti-Slop UI, Awwwards Aesthetics, Typography, Tailwind, Page Archetypes
+Scope: Anti-Slop UI, Awwwards Aesthetics, Typography, Tailwind, Page Archetypes, Mobile App UI/UX
 
 Magic Prompts:
 - "Audit this landing page with no-ai-design-slop and remove generic AI defaults like purple gradients and unmotivated floating cards."
 - "Art-direct an Awwwards-quality marketing page with editorial serif typography, high-contrast layouts, and intentional whitespace."
 - "Build a high-converting SaaS pricing table with monthly/annual toggle, plan comparison matrix, and responsive cards."
 - "Create a dark-mode frosted glassmorphism interface with subtle border gradients and WCAG-compliant text contrast."
+- "Design the onboarding, home, and checkout flow for a grocery app on iOS and Android, with empty/error/offline states, as a clickable HTML prototype at phone size."
 
 ---
 
