@@ -22,6 +22,8 @@ Read `storytelling/deck-structure` first, then the topic for the task.
 | **deck-builder** | `building/deck-builder` | `build_deck.py`: YAML outline → .pptx with themes (`academic-clean`, `editorial-bold`, `mono-minimal`) or an organization template. |
 | **deck-qa** | `quality/deck-qa` | `qa_deck.py`: lint + render to PDF/PNG contact sheet; the review checklist before sending a deck. |
 
+**Fonts:** Montserrat, Open Sans, and League Spartan (OFL) ship in assets/fonts with an install script; see assets/fonts/README.md.
+
 **Related:** content quality, sources, and anti-slop writing rules → `document-master-suite` (its plain-style and source-validation topics).
 
 ---

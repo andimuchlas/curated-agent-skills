@@ -52,7 +52,7 @@ A deck looks "rapi" when every slide obeys the same few rules: the same margins,
 Canva/Google Slides decks often use a 20 × 11.25 in page; multiply these sizes by 1.5 there.
 - Left-align body text. Do not justify on slides (rivers of space). Centered text only for short titles, captions, closing.
 - Line spacing 1.1–1.2 for body; 0.9–1.0 for big headings.
-- **Fonts must exist where the deck is shown.** Non-default fonts (Montserrat, League Spartan, Glacial Indifference) need to be installed on the presenting machine or embedded (PowerPoint: File > Options > Save > Embed fonts, Windows only). When unsure, use the `mono-minimal` theme (Arial) or export a PDF as the backup.
+- **Fonts must exist where the deck is shown.** Montserrat, Open Sans, and League Spartan ship with this suite (`../../assets/fonts/README.md`, OFL-licensed, with an install script). Non-default fonts need to be installed on the presenting machine or embedded (PowerPoint: File > Options > Save > Embed fonts, Windows only). When unsure, use the `mono-minimal` theme (Arial) or export a PDF as the backup.
 
 ## Grid, Margins, and Repeated Elements
 

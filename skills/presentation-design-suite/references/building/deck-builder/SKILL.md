@@ -89,7 +89,7 @@ Themes are JSON files in `themes/`: colors (accent, accent_light, heading, text,
 
 `template:` loads an organization .pptx/.potx so its slide masters (logo, background, theme fonts) are used; the builder draws on the template's Blank layout. Remove sample slides from the template first, and pick a theme whose accent matches the template.
 
-Fonts: `academic-clean` uses Montserrat + Open Sans and `editorial-bold` uses League Spartan + Montserrat (free Google Fonts). Install them on the machine that presents or renders the deck, embed them, or use `mono-minimal` (Arial).
+Fonts: `academic-clean` uses Montserrat + Open Sans and `editorial-bold` uses League Spartan + Montserrat. Static TTFs with their OFL licenses ship in this suite at `../../assets/fonts/README.md` (run `bash ../../assets/fonts/install_fonts.sh` on Linux/macOS; on Windows right-click > Install for all users). Install them on every machine that builds, renders, or presents the deck, embed them in the .pptx, or use `mono-minimal` (Arial).
 
 ## Editing After Generation
 

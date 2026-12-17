@@ -56,7 +56,7 @@ WARN  slide  8  16 text run(s) below 14 pt (smallest 12 pt, normalized to a 13.3
 
 `--render DIR` uses LibreOffice (`soffice`) to make a PDF, `pdftoppm` for one PNG per slide, and ImageMagick for `contact-sheet.png`. Open the contact sheet first for consistency (does every slide share margins, title position, footer?), then each slide at full size for overflow and overlaps.
 
-Fonts that are not installed on the rendering machine are substituted, so line breaks may differ from PowerPoint. If the presenting machine lacks the fonts too, that substitution is what the audience will see: install or embed the fonts, or switch to a safe theme.
+Fonts that are not installed on the rendering machine are substituted, so line breaks may differ from PowerPoint. If the presenting machine lacks the fonts too, that substitution is what the audience will see: install the suite's fonts (`bash ../../assets/fonts/install_fonts.sh`), embed them, or switch to a safe theme. Install them before rendering so QA shows the real line breaks.
 
 ## Visual Review Checklist
 
