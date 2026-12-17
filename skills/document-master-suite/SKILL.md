@@ -37,7 +37,7 @@ Read `foundations/plain-style` and `foundations/source-validation` for **every**
 | :--- | :--- | :--- |
 | **document-production** | `production/document-production` | Markdown/LaTeX to DOCX/PDF with Pandoc, reference.docx styling, equations in Word, captions, cross-references, final layout QA. |
 
-For spreadsheets and slide decks, use the dedicated xlsx/pptx skills if your agent has them.
+For slide decks, use `presentation-design-suite`. For spreadsheets, use a dedicated xlsx skill if your agent has one.
 
 ---
 

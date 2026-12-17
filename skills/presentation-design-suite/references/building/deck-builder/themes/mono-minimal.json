@@ -1,0 +1,11 @@
+{
+  "name": "mono-minimal",
+  "description": "Formal reports to executives or reviewers where color is unwanted. Black, grays, one short rule under titles. Arial so it renders identically everywhere.",
+  "colors": {"accent": "1A1A1A", "accent_light": "EDEDED", "heading": "1A1A1A", "text": "1A1A1A",
+             "muted": "666666", "rule": "CCCCCC", "background": "FFFFFF"},
+  "fonts": {"heading": "Arial", "body": "Arial"},
+  "heading_case": "normal",
+  "top_band": false, "title_rule": true, "section_badge": false,
+  "type": {"cover": 40, "title": 30, "title_min": 24, "body": 20, "body_max": 24, "body_min": 16, "kicker": 14,
+           "footer": 11, "caption": 14, "agenda_number": 28, "divider_number": 96, "key_number": 60, "table_min": 12}
+}

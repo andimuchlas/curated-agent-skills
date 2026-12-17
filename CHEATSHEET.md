@@ -1,6 +1,6 @@
 # Prompt Cheatsheet for curated-skills
 
-Quick prompt reference and trigger examples for each of the 15 Super-Skills. You can paste these prompts directly into your session with Google Antigravity (agy), Claude Code, or OpenAI Codex.
+Quick prompt reference and trigger examples for each of the 16 Super-Skills. You can paste these prompts directly into your session with Google Antigravity (agy), Claude Code, or OpenAI Codex.
 
 ---
 
@@ -171,3 +171,14 @@ Magic Prompts:
 - "Build this screen in Compose with state hoisting, Material 3 color roles, and a tablet list-detail layout."
 - "Why does this LazyColumn recompose so much? Diagnose stability and fix it."
 - "Write ViewModel tests with fakes, runTest, and Turbine."
+
+---
+
+## 16. presentation-design-suite
+Scope: Storyline, Daftar Isi, Visual System, Slide Patterns, Data on Slides, PPTX Builder, Deck QA
+
+Magic Prompts:
+- "Buat deck diseminasi 15 menit dari laporan ini: daftar isi, divider per bab, judul berupa temuan, tema academic-clean."
+- "Turn this proposal into an editorial-bold pitch deck with key-number slides and a chart of the impact."
+- "Audit this PPTX with qa_deck.py and give me the fix list: slide numbers, agenda, tiny text, embedded Excel."
+- "Redesign these messy slides: one accent color, two fonts, native tables instead of pasted Excel, render a contact sheet."

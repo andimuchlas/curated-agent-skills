@@ -1,0 +1,11 @@
+{
+  "name": "editorial-bold",
+  "description": "Business pitch, innovation proposal, management briefing. Large uppercase headings in the accent, section number badge, photo-led layouts.",
+  "colors": {"accent": "2896AF", "accent_light": "D4ECF2", "heading": "2896AF", "text": "1F2A30",
+             "muted": "5F6B70", "rule": "D5DDE0", "background": "FAFBFB"},
+  "fonts": {"heading": "League Spartan", "body": "Montserrat"},
+  "heading_case": "upper",
+  "top_band": false, "title_rule": false, "section_badge": true,
+  "type": {"cover": 52, "title": 40, "title_min": 28, "body": 20, "body_max": 24, "body_min": 16, "kicker": 14,
+           "footer": 12, "caption": 14, "agenda_number": 30, "divider_number": 110, "key_number": 64, "table_min": 12}
+}

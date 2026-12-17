@@ -1,0 +1,88 @@
+# Example outline for build_deck.py. All numbers are illustrative placeholders.
+# Build: uv run --with python-pptx --with pyyaml python ../scripts/build_deck.py example-outline.yaml -o example.pptx
+theme: academic-clean          # academic-clean | editorial-bold | mono-minimal | path/to/theme.json
+title: Pengaruh Pelatihan Digital terhadap Produktivitas UMKM
+subtitle: Studi kuasi-eksperimen pada 120 UMKM (contoh)
+author: Nama Penyaji
+affiliation: Program Studi / Unit Kerja
+date: Desember 2026
+footer: Diseminasi Penelitian   # short label shown on every content slide
+agenda_title: Daftar Isi
+# cover_image: figures/cover.jpg   # optional, right 45% of the cover, cropped to fill
+
+sections:
+  - title: Latar Belakang
+    slides:
+      - type: bullets
+        title: Adopsi digital UMKM masih rendah dan tidak merata
+        bullets:
+          - Hanya sebagian kecil UMKM yang memakai pencatatan keuangan digital [contoh]
+          - Pelatihan yang ada jarang diukur dampaknya terhadap produktivitas
+          - Penelitian ini mengukur dampak itu dengan kelompok pembanding
+        source: "Sumber: [kutip sumber terverifikasi di sini]"
+        notes: Tekankan celah penelitian, bukan statistik umum.
+
+  - title: Rumusan Masalah
+    slides:
+      - type: numbered
+        title: Tiga pertanyaan penelitian
+        items:
+          - {title: Dampak, text: "Apakah pelatihan meningkatkan omzet per tenaga kerja?"}
+          - {title: Mekanisme, text: "Praktik digital mana yang menjelaskan perubahan itu?"}
+          - {title: Keberlanjutan, text: "Apakah efeknya bertahan setelah enam bulan?"}
+
+  - title: Metode
+    slides:
+      - type: two-column
+        title: Desain kuasi-eksperimen dengan kelompok pembanding
+        left:
+          heading: Data
+          bullets: ["120 UMKM, 60 perlakuan dan 60 pembanding", "Pengukuran sebelum dan 6 bulan sesudah"]
+        right:
+          heading: Analisis
+          bullets: ["Difference-in-differences", "Uji ketahanan dengan pencocokan skor kecenderungan"]
+      - type: table
+        title: Karakteristik sampel seimbang antar kelompok
+        columns: [Variabel, Perlakuan, Pembanding, Selisih]
+        rows:
+          - [Usia usaha (tahun), "6.2", "6.0", "0.2"]
+          - [Tenaga kerja, "4.1", "4.3", "-0.2"]
+          - [Omzet awal (juta Rp/bln), "18.5", "18.1", "0.4"]
+        source: "Catatan: angka contoh."
+
+  - title: Hasil
+    slides:
+      - type: key-number
+        title: Pelatihan menaikkan produktivitas secara bermakna
+        stats:
+          - {value: "+14%", label: "omzet per tenaga kerja (95% CI 6–22%)"}
+          - {value: "71%", label: "peserta masih memakai pencatatan digital setelah 6 bulan"}
+        context: Angka contoh. Laporkan efek dengan interval kepercayaan, bukan hanya p-value.
+      - type: chart
+        title: Kesenjangan omzet melebar setelah pelatihan
+        chart:
+          kind: line
+          categories: [Bulan 0, Bulan 2, Bulan 4, Bulan 6]
+          series:
+            - {name: Perlakuan, values: [18.5, 19.6, 20.4, 21.1]}
+            - {name: Pembanding, values: [18.1, 18.3, 18.6, 18.8]}
+          highlight: Perlakuan
+          y_title: Omzet (juta Rp/bulan)
+        takeaway: Selisih muncul pada bulan ke-2 dan bertahan sampai bulan ke-6.
+      - type: comparison
+        title: Praktik yang berubah setelah pelatihan
+        left: {heading: Sebelum, bullets: ["Pencatatan manual", "Stok dihitung bulanan"]}
+        right: {heading: Sesudah, bullets: ["Pencatatan harian di aplikasi", "Stok dipantau mingguan"]}
+
+  - title: Kesimpulan
+    slides:
+      - type: bullets
+        title: Pelatihan berdampak bila diikuti pendampingan
+        bullets:
+          - Efek terbesar pada UMKM yang mendapat pendampingan lanjutan
+          - Keterbatasan - sampel satu kabupaten, periode enam bulan
+          - Saran - uji di wilayah lain dengan periode lebih panjang
+
+closing:
+  title: Terima Kasih
+  subtitle: "nama@email.ac.id"
