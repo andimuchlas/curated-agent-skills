@@ -40,7 +40,7 @@ Webhook → [Validate] → [Transform] → [Action] → [Response/Notify]
 {
   path: "form-submit",        // URL path: https://n8n.example.com/webhook/form-submit
   httpMethod: "POST",         // GET, POST, PUT, DELETE
-  responseMode: "onReceived", // or "lastNode" for custom response
+  responseMode: "onReceived", // or "lastNode" (return last node's output) / "responseNode" (Respond to Webhook node)
   responseData: "allEntries"  // or "firstEntryJson"
 }
 ```
@@ -139,20 +139,20 @@ Message: {{$json.body.message}}
 ```javascript
 // Code node - verify Stripe signature
 const crypto = require('crypto');
-const signature = $input.item.headers['stripe-signature'];
-const secret = $credentials.stripeWebhookSecret;
+const signature = $input.item.json.headers['stripe-signature'];
+const secret = $vars.STRIPE_WEBHOOK_SECRET; // Code nodes have no $credentials. $vars needs a license with Variables; $env is blocked by default since n8n 2.0
 
 // Verify signature matches
 const expectedSig = crypto
   .createHmac('sha256', secret)
-  .update($input.item.body)
+  .update($input.item.json.body)
   .digest('hex');
 
 if (signature !== expectedSig) {
   throw new Error('Invalid webhook signature');
 }
 
-return $input.item.body; // Return validated body
+return $input.item.json.body; // Return validated body
 ```
 
 ### 3. Chat Platform Integrations (Slack, Discord, Teams)
@@ -276,19 +276,19 @@ URL: {{$json.body.pull_request.html_url}}
 ```javascript
 // Code node
 const crypto = require('crypto');
-const signature = $input.item.headers['x-signature'];
-const secret = $credentials.webhookSecret;
+const signature = $input.item.json.headers['x-signature'];
+const secret = $vars.WEBHOOK_SECRET; // Code nodes have no $credentials. $vars needs a license with Variables; $env is blocked by default since n8n 2.0
 
 const calculatedSig = crypto
   .createHmac('sha256', secret)
-  .update(JSON.stringify($input.item.body))
+  .update(JSON.stringify($input.item.json.body))
   .digest('hex');
 
 if (signature !== `sha256=${calculatedSig}`) {
   throw new Error('Invalid signature');
 }
 
-return $input.item.body;
+return $input.item.json.body;
 ```
 
 ### 4. IP Whitelist
@@ -328,11 +328,12 @@ return $input.item.body;
 **Configuration**:
 ```javascript
 {
-  responseMode: "lastNode"
+  responseMode: "lastNode"   // returns the last node's output as the response body
 }
 ```
 
-**Then add Webhook Response node**:
+**For a fully custom response** (status, headers, body), use `responseMode: "responseNode"` instead
+and end the flow with a **Respond to Webhook** node (`n8n-nodes-base.respondToWebhook`):
 ```javascript
 {
   statusCode: 200,

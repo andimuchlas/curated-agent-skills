@@ -19,3 +19,8 @@ Thumbs.db
 tmp/
 scratch/
 .system_generated/
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/

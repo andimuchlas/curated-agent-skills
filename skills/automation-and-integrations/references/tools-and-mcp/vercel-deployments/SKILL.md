@@ -32,12 +32,12 @@ Do NOT use (or flag the trade-off) for long-running workers, WebSocket servers, 
 3. Pull env for local work: `vercel env pull .env.local` (development env by default). Run locally with your framework's dev server or `vercel dev`.
 4. Preview deploy: `vercel` (or push a non-production branch when Git is connected). Share the printed URL for QA.
 5. Production deploy: `vercel --prod` (or merge to the production branch).
-6. Verify: `vercel inspect <url>` for status/metadata, `vercel inspect <url> --logs` for build logs, `vercel logs <url>` for runtime logs.
-7. Recover: `vercel rollback` (previous production) or `vercel rollback <url>`; re-promote a good deployment with `vercel promote <url>`.
+6. Verify: `vercel inspect <url>` for status/metadata, `vercel inspect <url> --logs` for build logs, `vercel logs --deployment <url>` for runtime logs (CLI v64+ queries a time window: add `--since 1h`, `--query 'level:error'`; the old positional deployment argument and `--follow` streaming are deprecated).
+7. Recover: `vercel rollback` (previous production) or `vercel rollback <url>`; re-promote a good deployment with `vercel promote <url>`. Hobby can roll back only to the immediately previous production deployment; Pro/Enterprise can pick any deployment that was ever aliased to production (and not yet deleted by retention).
 
 Staged production release: `vercel --prod --skip-domain` builds with production env but does not take traffic; smoke-test its URL, then `vercel promote <url>`.
 
-After an Instant Rollback, new production deployments are not auto-assigned to the domains until you promote again. Check the dashboard if a fresh deploy "did not go live".
+After an Instant Rollback, new production deployments are not auto-assigned to the domains until you undo the rollback by promoting a deployment (`vercel promote <url>` or the Manage button on the production tile), which re-enables auto-assignment. Check the dashboard if a fresh deploy "did not go live".
 
 ## CI Deploys
 Use a token and the prebuilt flow so the CI build is exactly what ships:
@@ -108,7 +108,7 @@ Preview deployments may sit behind Deployment Protection. For automated tests us
 Limits depend on plan and change over time; confirm in the current docs before designing around them.
 - Request/response body for functions is capped (about 4.5 MB): upload large files directly to storage (signed URLs), not through a function.
 - `maxDuration` is plan-capped; long jobs belong in a queue/background worker.
-- Edge runtime: Web APIs only, no `fs`, no native Node modules, smaller bundle limits. Use it for redirects, auth checks, geo, A/B; use Node.js runtime for DB drivers and heavy libs.
+- Prefer the Node.js runtime: Vercel now recommends migrating functions from Edge to Node.js (both run on Fluid compute), and Next.js 16.3 deprecates `runtime = 'edge'`. If you keep Edge: Web APIs only, no `fs`, no native Node modules, smaller bundle limits.
 - Functions are stateless: no in-memory sessions, no writing to the deployment filesystem except `/tmp` scratch.
 - Bundle size: avoid importing whole SDKs into every route; check function size in build output.
 

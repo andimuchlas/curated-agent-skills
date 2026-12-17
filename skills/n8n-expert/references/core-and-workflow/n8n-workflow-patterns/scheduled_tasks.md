@@ -36,10 +36,10 @@ Schedule Trigger → [Fetch Data] → [Process] → [Deliver] → [Log/Notify]
 ### 1. Schedule Trigger
 **Purpose**: Execute workflow at specified times
 
-**Modes**:
+**Modes** (each rule's `field`: `seconds`/`minutes`/`hours`/`days`/`weeks`/`months`/`cronExpression`):
 - **Interval** - Every X minutes/hours/days
 - **Cron** - Specific times (advanced)
-- **Days & Hours** - Simple recurring schedule
+- **Days & Hours** - Simple recurring schedule (`weeks` + `triggerAtDay` + `triggerAtHour`)
 
 ### 2. Data Source
 **Common sources**:
@@ -79,26 +79,15 @@ Schedule Trigger → [Fetch Data] → [Process] → [Deliver] → [Log/Notify]
 
 **Examples**:
 ```javascript
+// Schedule Trigger (n8n-nodes-base.scheduleTrigger) parameters
 // Every 15 minutes
-{
-  mode: "interval",
-  interval: 15,
-  unit: "minutes"
-}
+{ rule: { interval: [{ field: "minutes", minutesInterval: 15 }] } }
 
 // Every 2 hours
-{
-  mode: "interval",
-  interval: 2,
-  unit: "hours"
-}
+{ rule: { interval: [{ field: "hours", hoursInterval: 2 }] } }
 
 // Every day at midnight
-{
-  mode: "interval",
-  interval: 1,
-  unit: "days"
-}
+{ rule: { interval: [{ field: "days", daysInterval: 1, triggerAtHour: 0 }] } }
 ```
 
 ### Days & Hours Mode
@@ -106,21 +95,11 @@ Schedule Trigger → [Fetch Data] → [Process] → [Deliver] → [Log/Notify]
 
 **Examples**:
 ```javascript
-// Weekdays at 9 AM
-{
-  mode: "daysAndHours",
-  days: ["monday", "tuesday", "wednesday", "thursday", "friday"],
-  hour: 9,
-  minute: 0
-}
+// Weekdays at 9 AM (triggerAtDay: 0 = Sunday … 6 = Saturday)
+{ rule: { interval: [{ field: "weeks", weeksInterval: 1, triggerAtDay: [1, 2, 3, 4, 5], triggerAtHour: 9, triggerAtMinute: 0 }] } }
 
 // Every Monday at 6 PM
-{
-  mode: "daysAndHours",
-  days: ["monday"],
-  hour: 18,
-  minute: 0
-}
+{ rule: { interval: [{ field: "weeks", weeksInterval: 1, triggerAtDay: [1], triggerAtHour: 18, triggerAtMinute: 0 }] } }
 ```
 
 ### Timezone Gotcha (applies to all modes)
@@ -133,22 +112,13 @@ Schedule Trigger → [Fetch Data] → [Process] → [Deliver] → [Log/Notify]
 **Examples**:
 ```javascript
 // Every weekday at 9 AM
-{
-  mode: "cron",
-  expression: "0 9 * * 1-5"
-}
+{ rule: { interval: [{ field: "cronExpression", expression: "0 9 * * 1-5" }] } }
 
 // First day of every month at midnight
-{
-  mode: "cron",
-  expression: "0 0 1 * *"
-}
+{ rule: { interval: [{ field: "cronExpression", expression: "0 0 1 * *" }] } }
 
 // Every 15 minutes during business hours (9 AM - 5 PM) on weekdays
-{
-  mode: "cron",
-  expression: "*/15 9-17 * * 1-5"
-}
+{ rule: { interval: [{ field: "cronExpression", expression: "*/15 9-17 * * 1-5" }] } }
 ```
 
 **Cron format**: `minute hour day month weekday`
@@ -395,13 +365,11 @@ UTC                 - Universal Time
 // ❌ Bad: UTC schedule for "9 AM local"
 // Will be off by 1 hour during DST transitions
 
-// ✅ Good: Set workflow timezone
+// ✅ Good: Set workflow timezone (workflow settings)
 {
-  timezone: "America/New_York",
-  schedule: {
-    mode: "daysAndHours",
-    hour: 9  // Always 9 AM Eastern, regardless of DST
-  }
+  settings: { timezone: "America/New_York" },
+  // Schedule Trigger: always 9 AM Eastern, regardless of DST
+  rule: { interval: [{ field: "days", triggerAtHour: 9 }] }
 }
 ```
 
@@ -581,18 +549,10 @@ Schedule → Set (dryRun: true)
 ### 4. Shorter Interval for Testing
 ```javascript
 // Testing: every 1 minute
-{
-  mode: "interval",
-  interval: 1,
-  unit: "minutes"
-}
+{ rule: { interval: [{ field: "minutes", minutesInterval: 1 }] } }
 
 // Production: every 1 hour
-{
-  mode: "interval",
-  interval: 1,
-  unit: "hours"
-}
+{ rule: { interval: [{ field: "hours", hoursInterval: 1 }] } }
 ```
 
 ---

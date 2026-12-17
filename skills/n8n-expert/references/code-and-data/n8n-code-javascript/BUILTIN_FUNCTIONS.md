@@ -60,7 +60,7 @@ n8n's source comment explains why: *"these rely on checking the credentials from
 const crypto = require('crypto');
 ```
 
-Built-in modules need `N8N_RUNNERS_ALLOWED_BUILT_IN_MODULES` (or legacy `NODE_FUNCTION_ALLOW_BUILTIN`) set to `*` or a comma-list including `crypto`. External npm packages need `N8N_RUNNERS_ALLOWED_EXTERNAL_MODULES` plus the package being installed in the runner image. On default installs neither is set — `require()` throws.
+Built-in modules need `NODE_FUNCTION_ALLOW_BUILTIN` set to `*` or a comma-list including `crypto`. External npm packages need `NODE_FUNCTION_ALLOW_EXTERNAL` plus the package being installed in the runner image. In internal runner mode both default to empty, so `require()` throws; the `n8nio/runners` image (external mode) allows `crypto` and `moment` by default via its `/etc/n8n-task-runners.json`.
 
 `Buffer` and `URL` are globals (not `require`'d), so they always work.
 
@@ -756,7 +756,7 @@ return [{
 
 ### crypto Module
 
-> **Gated**: `require('crypto')` only works if `N8N_RUNNERS_ALLOWED_BUILT_IN_MODULES` (or legacy `NODE_FUNCTION_ALLOW_BUILTIN`) includes `crypto` (or is `*`). On default installs it throws "Cannot find module 'crypto'". For hashing you control, prefer doing it before reaching the Code node, or — if you must — verify your instance's config first.
+> **Gated**: `require('crypto')` only works if `NODE_FUNCTION_ALLOW_BUILTIN` includes `crypto` (or is `*`). In internal runner mode the default is empty and it throws "Cannot find module 'crypto'". For hashing you control, prefer doing it before reaching the Code node, or — if you must — verify your instance's config first.
 
 ```javascript
 const crypto = require('crypto');
@@ -819,7 +819,7 @@ return [{
 
 ## What's NOT Available
 
-**External npm packages are NOT available** (unless explicitly allowlisted via `N8N_RUNNERS_ALLOWED_EXTERNAL_MODULES` *and* installed in the runner image — rare):
+**External npm packages are NOT available** (unless explicitly allowlisted via `NODE_FUNCTION_ALLOW_EXTERNAL` *and* installed in the runner image — rare):
 - ❌ axios
 - ❌ lodash
 - ❌ moment (use DateTime/Luxon instead)
@@ -832,7 +832,7 @@ return [{
 
 **Conditionally blocked** (depends on instance config):
 - ⚠️ `$env.*` — blocked when `N8N_BLOCK_ENV_ACCESS_IN_NODE=true`
-- ⚠️ `require('crypto')` / `require('fs')` / etc. — blocked unless `N8N_RUNNERS_ALLOWED_BUILT_IN_MODULES` includes them
+- ⚠️ `require('crypto')` / `require('fs')` / etc. — blocked unless `NODE_FUNCTION_ALLOW_BUILTIN` includes them
 
 **Workarounds**:
 - HTTP with auth → HTTP Request node with credential attached, or sub-workflow pattern

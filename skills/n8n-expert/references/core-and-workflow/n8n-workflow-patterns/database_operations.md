@@ -656,7 +656,7 @@ return [{
 const crypto = require('crypto');
 
 const algorithm = 'aes-256-cbc';
-const key = Buffer.from($credentials.encryptionKey, 'hex');
+const key = Buffer.from($vars.ENCRYPTION_KEY, 'hex'); // Code nodes have no $credentials. $vars needs a license with Variables; $env is blocked by default since n8n 2.0
 const iv = crypto.randomBytes(16);
 
 const cipher = crypto.createCipheriv(algorithm, key, iv);

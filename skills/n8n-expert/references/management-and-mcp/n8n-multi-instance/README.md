@@ -11,7 +11,8 @@ is present); single-instance accounts never need it.
 
 In multi-instance mode, one MCP connection reaches several n8n instances (e.g. `prod`, `staging`,
 or one per client). **Every** n8n tool — workflows, datatables, credentials, executions — routes to
-whichever instance the session is currently targeting, uniformly and with no per-call instance
+whichever instance the session is currently targeting, uniformly and — unless the tool schemas
+advertise an optional `instance` argument (n8n-mcp ≥ 2.94.0, host-enabled) — with no per-call instance
 argument. There is no error when you operate on the wrong one: you simply read the wrong data, or
 get a `NOT_FOUND` that looks like a deletion. The danger is silence, so the skill is about
 **targeting deliberately and verifying before it matters**.
@@ -38,7 +39,7 @@ get a `NOT_FOUND` that looks like a deletion. The danger is silence, so the skil
 1. Treating a `NOT_FOUND` as "it was deleted" and recreating an object that lives on another instance
 2. Writing a credential to the wrong instance after an explicit (wrong) switch — `current` wasn't verified right before the write, and the ambiguous-write fail-close doesn't catch this case
 3. Racing a `switch` against dependent work in the same parallel tool-call batch
-4. Assuming a per-call instance argument exists (it doesn't — only `switch` changes the target)
+4. Assuming a per-call instance argument exists without checking the tool schema for an `instance` property (n8n-mcp ≥ 2.94.0, host-enabled); otherwise only `switch` changes the target
 5. Misreading a silent fallback to `default` (after an instance was deleted) as missing data
 
 ---
@@ -129,7 +130,7 @@ single-instance accounts the tool is absent and this skill does not apply.
 
 ---
 
-**Remember**: there is no per-call instance argument, and a wrong target is usually silent — the
+**Remember**: unless the tool schemas advertise an `instance` argument, only `switch` retargets, and a wrong target is usually silent — the
 one exception is an ambiguous credential write, which fails closed with `INSTANCE_AMBIGUOUS`.
 Discover, switch by name in its own turn, and verify `current` before anything that writes —
 credentials above all.

@@ -80,6 +80,7 @@ Quote YAML strings that contain `:`, `?`, `#`, `{`, or `[` characters.
 | `chart` | `chart: {kind: column/bar/line/stacked, categories, series: [{name, values}], highlight, y_title, x_title, number_format}`; optional `takeaway` |
 | `table` | `columns`, `rows` (≤ 8 × 6 recommended); numeric columns right-aligned automatically |
 | `image` | `image`, optional `caption` (fit inside, not cropped) |
+| `image-pair` | `images: [{image, label, caption}, {image, label, caption}]`: before/after or A vs B side by side; the right label is highlighted |
 
 All types accept `title`, `kicker` (small accent line above the title), `source`, and `notes`.
 

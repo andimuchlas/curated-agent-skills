@@ -83,14 +83,16 @@ dart pub add code_assets hooks native_toolchain_c record_use dev:ffigen
 Or manually declare them in your target package's `pubspec.yaml`:
 ```yaml
 dependencies:
-  code_assets: ^1.0.0
-  hooks: ^0.1.0
-  native_toolchain_c: ^0.1.0
-  record_use: ^0.6.0
+  code_assets: ^2.2.0
+  hooks: ^2.2.0
+  native_toolchain_c: ^0.19.6
+  record_use: ^1.1.1
 
 dev_dependencies:
-  ffigen: ^20.1.1
+  ffigen: ^23.0.0
 ```
+
+These were the latest releases on pub.dev in December 2026; prefer `dart pub add` so the resolver picks current compatible versions. ffigen 22+ requires `code_assets` 2.x and uses the `Input`/`Visitor`/`DartOutput` config API (see `dart-use-ffigen`).
 
 ### Step 2: Define C Specifications
 Define your target C library compilation metadata inside `lib/src/c_library.dart`. This lets both the build and link hooks share a single source of truth for assets, names, and sources.

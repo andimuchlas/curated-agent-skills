@@ -15,7 +15,7 @@ description: Use when building or debugging interactive 3D scenes on the web wit
   - `Scene` (root graph)
   - `Camera` (Perspective/Orthographic)
   - `Renderer` (`WebGLRenderer`)
-  - `Mesh` = `Geometry` + `Material`
+  - `Mesh` = `BufferGeometry` (e.g. `BoxGeometry`) + `Material`
   - Lights (if using non-unlit materials)
 - Render loop:
   - `requestAnimationFrame(animate)`
@@ -63,6 +63,8 @@ const mat = new THREE.MeshStandardMaterial({ color: 0x7c3aed });
 const mesh = new THREE.Mesh(geom, mat);
 scene.add(mesh);
 
+// r155+ uses physical light units by default: legacy ambient/hemisphere/directional
+// intensities need roughly x Math.PI to match; point/spot lights are in candela.
 scene.add(new THREE.AmbientLight(0xffffff, 0.8));
 const dir = new THREE.DirectionalLight(0xffffff, 0.8);
 dir.position.set(2, 2, 2);

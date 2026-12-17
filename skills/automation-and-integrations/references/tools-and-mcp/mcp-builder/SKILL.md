@@ -2,9 +2,9 @@
 name: mcp-builder
 description: >-
   Expert guide for designing, building, testing, and deploying Model Context Protocol (MCP)
-  servers and clients in TypeScript/Node.js and Python (FastMCP). Implements tools, resources,
+  servers and clients in TypeScript/Node.js and Python. Implements tools, resources,
   prompts, standard schemas (JSON Schema / Zod / Pydantic), error handling, streaming,
-  stdio/SSE transports, authentication, and security isolation. Use when creating new MCP
+  stdio and Streamable HTTP transports, authentication, and security isolation. Use when creating new MCP
   servers, connecting external APIs/databases to AI agents, or debugging MCP tool integrations.
 ---
 
@@ -20,11 +20,15 @@ A complete engineering guide for building production-ready Model Context Protoco
 2. **Resources**: URI-addressable data (files, database tables, logs, documentation) that can be read or subscribed to by clients.
 3. **Prompts**: Reusable prompt templates and workflows exposed to users/agents.
 
+**Transports (spec 2026-07-28):** the standard transports are **stdio** (newline-delimited JSON-RPC over a client-launched subprocess) and **Streamable HTTP** (one MCP endpoint; each message is an HTTP POST, replies come back as JSON or a request-scoped SSE stream). The old standalone HTTP+SSE transport was replaced by Streamable HTTP in spec 2025-03-26 and is legacy; do not build new servers on it. Spec: https://modelcontextprotocol.io/specification/latest
+
 ---
 
 ## 2. Server Implementation Patterns
 
 ### A. TypeScript / JavaScript (Official MCP TypeScript SDK)
+
+> **Version note:** the example below uses the v1 package `@modelcontextprotocol/sdk` (1.x, still published). The v2 SDK splits into `@modelcontextprotocol/server` and `@modelcontextprotocol/client` (stdio transport at `@modelcontextprotocol/server/stdio`, Node HTTP adapter in `@modelcontextprotocol/node`). In v2, prefer `McpServer.registerTool(name, { description, inputSchema: z.object({...}) }, handler)` with Zod v4 (Zod v3 is unsupported); low-level handlers use method strings (`server.setRequestHandler('tools/list', ...)`, `'tools/call'`) instead of `ListToolsRequestSchema`/`CallToolRequestSchema`, and `SSEServerTransport` is removed. Migration guide: https://ts.sdk.modelcontextprotocol.io/v2/migration/upgrade-to-v2
 
 ```typescript
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
@@ -84,13 +88,15 @@ const transport = new StdioServerTransport();
 await server.connect(transport);
 ```
 
-### B. Python (FastMCP SDK)
+### B. Python (official `mcp` SDK, `MCPServer`)
+
+> **Version note:** `mcp` 2.x renamed `FastMCP` to `MCPServer`; the v1 import `from mcp.server.fastmcp import FastMCP` now raises `ModuleNotFoundError`. Pin `mcp<2` to keep v1 code running. `run()` accepts `"stdio"` or `"streamable-http"` (prefer these over `"sse"`). Migration guide: https://py.sdk.modelcontextprotocol.io/v2/migration/
 
 ```python
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 from pydantic import BaseModel, Field
 
-mcp = FastMCP("Custom Python MCP Server")
+mcp = MCPServer("Custom Python MCP Server")
 
 class SearchQuery(BaseModel):
     query: str = Field(description="Search keyword or regex pattern")
@@ -128,3 +134,4 @@ if __name__ == "__main__":
    - Prevent command injection, path traversal (`../`), and arbitrary code execution.
    - Sanitize all external inputs.
    - Never log sensitive credentials (API keys, tokens) to stderr/stdout.
+   - With the stdio transport, stdout carries protocol messages only: send all logs to stderr, or the client will fail to parse the stream.

@@ -31,7 +31,8 @@ Set on **main and every worker** (the `x-n8n` anchor applies them to both):
 - **`N8N_ENCRYPTION_KEY` — identical everywhere.** Workers decrypt credentials to run nodes;
   a mismatched key means workers can't decrypt and executions fail. The anchor sets it once
   from `.env`; never override it per-service.
-- `OFFLOAD_MANUAL_EXECUTIONS_TO_WORKERS=true` — even "Test workflow" runs go to workers.
+- `OFFLOAD_MANUAL_EXECUTIONS_TO_WORKERS=true` — even "Test workflow" runs go to workers (n8n 2.x;
+  n8n 3.0 removed the variable and always sends manual executions to workers).
 
 The **main** additionally gets the public-URL vars (`N8N_HOST`, `WEBHOOK_URL`,
 `N8N_EDITOR_BASE_URL`, `N8N_PROTOCOL=https`, `N8N_PROXY_HOPS=1`, `N8N_SECURE_COOKIE=true`) —
@@ -50,9 +51,9 @@ vars to the anchor, not to the main's own `environment:` block.**
 
 This failure mode is nastier than it sounds, because the main is what you look at. The editor
 UI, the REST API and every node's dropdown are served by the main, so a feature enabled only
-there *looks* configured — it's the execution, on a worker, that fails. And with
-`OFFLOAD_MANUAL_EXECUTIONS_TO_WORKERS=true` even a manual "Test workflow" run lands on a
-worker, so there is no local sanity check that would catch it.
+there *looks* configured — it's the execution, on a worker, that fails. And since manual
+executions run on workers too (`OFFLOAD_MANUAL_EXECUTIONS_TO_WORKERS=true` on 2.x, always on
+n8n ≥ 3.0), even a manual "Test workflow" run lands on a worker, so there is no local sanity check that would catch it.
 
 Check parity whenever you change the environment:
 

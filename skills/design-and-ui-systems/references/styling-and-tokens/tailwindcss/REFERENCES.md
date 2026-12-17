@@ -1,1 +1,2 @@
 - Tailwind installation docs: https://tailwindcss.com/docs/installation
+- Tailwind v3 → v4 upgrade guide: https://tailwindcss.com/docs/upgrade-guide

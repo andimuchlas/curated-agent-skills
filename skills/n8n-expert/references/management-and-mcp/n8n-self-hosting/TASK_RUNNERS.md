@@ -13,7 +13,7 @@ Official guide: <https://docs.n8n.io/deploy/host-n8n/configure-n8n/set-up-task-r
   `Python runner unavailable: Python 3 is missing from this system`.
   JavaScript keeps working in internal mode (Node is in the image), which is why this surprises
   people. There is no env var that fixes it inside the n8n container — add the sidecar.
-- **Hardening.** Internal mode runs user code as the same user, on the same host, as n8n: code
+- **Hardening / future-proofing.** Internal mode is deprecated and slated for removal. It runs user code as the same user, on the same host, as n8n: code
   that escapes the sandbox can read the database, the encryption key and stored credentials. The
   docs call external mode the production setup for any instance with sensitive data or more than
   one person editing workflows.
@@ -79,8 +79,9 @@ seconds of downtime.
 > Built from the docs and checked with `docker compose config`. Not yet exercised on a live queue
 > cluster. Verify with the `Registered runner` log line on **every** worker before handing off.
 
-The docs are explicit: **each worker needs its own runners sidecar**, and the main needs one too
-if `OFFLOAD_MANUAL_EXECUTIONS_TO_WORKERS=false` (the template sets `true`, so the main doesn't).
+The docs are explicit: **each worker needs its own runners sidecar**, and on n8n 2.x the main needs
+one too if `OFFLOAD_MANUAL_EXECUTIONS_TO_WORKERS=false` (the template sets `true`, so the main
+doesn't; n8n 3.0 removed the variable and always runs manual executions on workers).
 
 A launcher connects to exactly one broker, and every worker is its own broker. That breaks the
 template's `deploy.replicas` / `--scale n8n-worker=N` approach. A single `task-runners` service
@@ -139,8 +140,10 @@ docker compose config -q && docker compose up -d --force-recreate task-runners
   whole standard library, including `os`, `sys`, `subprocess` and `socket`, so don't use it on a
   shared instance.
 - **Third-party packages** (`pandas`, `numpy`, …) need a custom image:
-  `FROM n8nio/runners:<tag>` +
-  `RUN cd /opt/runners/task-runner-python && uv pip install pandas`. Then list them in
+  `FROM n8nio/runners:<tag>` + `USER root` +
+  `RUN cd /opt/runners/task-runner-python && uv pip install pandas` + `USER runner` (the image
+  runs as `runner` and `/opt/runners` is root-owned; a distroless build has no shell or package
+  manager, so extend the default or `-debian` tag). Then list them in
   `N8N_RUNNERS_EXTERNAL_ALLOW`. If a package imports modules you haven't listed, set
   `N8N_RUNNERS_ALLOW_TRANSITIVE_IMPORTS=true`, but only for packages you trust.
 - **Builtins:** `eval, exec, compile, open, input, breakpoint, getattr, object, type, vars,
@@ -151,8 +154,8 @@ docker compose config -q && docker compose up -d --force-recreate task-runners
 - **JavaScript:** in external mode `NODE_FUNCTION_ALLOW_BUILTIN` / `NODE_FUNCTION_ALLOW_EXTERNAL`
   are also `env-overrides` in this file, on the `javascript` runner. The image default is `crypto`
   / `moment`. Set them there, not on the n8n container.
-- **Timeout:** n8n warns that the default `N8N_RUNNERS_TASK_TIMEOUT` will drop from 300 s to 60 s
-  in a future version. If Code nodes legitimately run long, set it explicitly on n8n and on the
+- **Timeout:** the default `N8N_RUNNERS_TASK_TIMEOUT` dropped from 300 s to 60 s in n8n 3.0
+  (2.x warns about it). If Code nodes legitimately run long, set it explicitly on n8n and on the
   sidecar.
 
 The Python *language* rules this imposes (only `_items`/`_item`, bracket access, return shapes)

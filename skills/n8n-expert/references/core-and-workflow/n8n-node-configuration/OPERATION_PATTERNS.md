@@ -77,8 +77,8 @@ Most versatile node for HTTP operations
 {
   "method": "GET",
   "url": "https://api.example.com/users",
-  "authentication": "predefinedCredentialType",
-  "nodeCredentialType": "httpHeaderAuth"
+  "authentication": "genericCredentialType",
+  "genericAuthType": "httpHeaderAuth"
 }
 ```
 
@@ -1216,8 +1216,8 @@ Concrete minimal configs showing how required fields differ by resource + operat
 {
   "method": "GET",
   "url": "https://api.example.com/users",
-  "authentication": "predefinedCredentialType",
-  "nodeCredentialType": "httpHeaderAuth",
+  "authentication": "genericCredentialType",
+  "genericAuthType": "httpHeaderAuth",
   "sendQuery": true,                    // Optional
   "queryParameters": {                  // Shows when sendQuery=true
     "parameters": [

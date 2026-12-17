@@ -266,10 +266,9 @@ This is never a hard error — error-handling *style* does not block execution o
 // Runs once per day
 {
   "trigger": {
-    "type": "n8n-nodes-base.cron",
+    "type": "n8n-nodes-base.scheduleTrigger",  // Cron node removed in n8n 3.0
     "parameters": {
-      "mode": "everyDay",
-      "hour": 9
+      "rule": { "interval": [{ "field": "days", "triggerAtHour": 9 }] }
     }
   },
   "nodes": [{

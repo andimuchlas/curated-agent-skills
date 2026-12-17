@@ -1,6 +1,6 @@
 ---
 name: flutter-add-integration-test
-description: Configures Flutter Driver for app interaction and converts MCP actions into permanent integration tests. Use when adding integration testing to a project, exploring UI components via MCP, or automating user flows with the integration_test package.
+description: Sets up integration tests with the integration_test package (run with flutter test) and converts MCP actions into permanent integration tests. Use when adding integration testing to a project, exploring UI components via MCP, or automating user flows with the integration_test package.
 metadata:
   model: models/gemini-3.1-pro-preview
   last_modified: Tue, 21 Apr 2026 18:29:20 GMT
@@ -56,13 +56,13 @@ Structure integration tests using the `flutter_test` API paradigm.
 
 ## Execution and Profiling
 
-Execute tests using the `flutter drive` command. Require a host driver script located in `test_driver/integration_test.dart` that calls `integrationDriver()`.
+Execute tests with `flutter test` on mobile and desktop targets. Use `flutter drive` with a host driver script at `test_driver/integration_test.dart` (calling `integrationDriver()`) only for web targets or when collecting performance data through a driver `responseDataCallback`.
 
 **Conditional Execution Targets:**
 - **If testing on Chrome:** Launch `chromedriver --port=4444` in a separate terminal, then run:
   `flutter drive --driver=test_driver/integration_test.dart --target=integration_test/app_test.dart -d chrome`
 - **If testing headless web:** Run with `-d web-server`.
-- **If testing on Android (Local):** Run `flutter drive --driver=test_driver/integration_test.dart --target=integration_test/app_test.dart`.
+- **If testing on Android/iOS/desktop (Local):** Run `flutter test integration_test/app_test.dart` (add `-d <deviceId>` to pick a device; `flutter test integration_test` runs the whole directory).
 - **If testing on Firebase Test Lab (Android):** 
   1. Build debug APK: `flutter build apk --debug`
   2. Build test APK: `./gradlew app:assembleAndroidTest`
@@ -83,9 +83,9 @@ Copy and follow this checklist to implement and verify integration tests.
 - [ ] **Task Progress: Authoring**
   - [ ] Create `integration_test/app_test.dart`.
   - [ ] Write test cases using `WidgetTester` APIs.
-  - [ ] Create `test_driver/integration_test.dart` with `integrationDriver()`.
+  - [ ] For web or perf-profiling runs only: create `test_driver/integration_test.dart` with `integrationDriver()`.
 - [ ] **Task Progress: Execution & Feedback Loop**
-  - [ ] Run `flutter drive --driver=test_driver/integration_test.dart --target=integration_test/app_test.dart`.
+  - [ ] Run `flutter test integration_test/app_test.dart` (web: `flutter drive --driver=test_driver/integration_test.dart --target=integration_test/app_test.dart -d chrome`).
   - [ ] **Feedback Loop**: Review test output -> If `PumpAndSettleTimedOutException` occurs, check for infinite animations -> If widget not found, add `scrollUntilVisible` -> Re-run test until passing.
 
 ## Examples

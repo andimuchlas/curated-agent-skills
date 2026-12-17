@@ -15,17 +15,20 @@ description: Use when designing/implementing UI with Tailwind CSS (layout, typog
 - Responsive variants: `sm: md: lg: xl:` etc.
 - State variants: `hover:`, `focus:`, `active:`, `disabled:`, `group-hover:`, `peer-checked:`
 - Arbitrary values (use sparingly): `w-[42rem]`, `bg-[#0b1220]`, `translate-y-[3px]`
-- Dark mode patterns: `dark:` with class-based strategy
+- Dark mode patterns: `dark:` follows `prefers-color-scheme` by default in v4; for a class toggle add `@custom-variant dark (&:where(.dark, .dark *));` to your CSS
 - Extracting repeated patterns:
   - Prefer components (JSX/Vue components) first
   - Then `@apply` for small reusable patterns (avoid overuse)
-- Build pipeline:
-  - Tailwind scans “content” files for class names and generates CSS (zero-runtime)
+- Build pipeline (Tailwind v4, CSS-first):
+  - Entry CSS is `@import "tailwindcss";` (replaces the v3 `@tailwind base/components/utilities` directives)
+  - Design tokens live in CSS via `@theme { --color-brand: ...; --font-display: ...; }`; `tailwind.config.js` is no longer auto-detected (load a legacy one explicitly with `@config`)
+  - Source files are detected automatically (respecting `.gitignore`) and CSS is generated at build time (zero-runtime)
 
 ## Common pitfalls
 - Classes not generated in production
-  - Ensure content paths include all templates/components.
-  - Avoid building class names dynamically (e.g. `"text-" + color`) unless safelisted.
+  - Add paths outside automatic detection (e.g. classes used inside `node_modules` packages) with `@source "../path";` (v3: `content` array).
+  - Avoid building class names dynamically (e.g. `"text-" + color`) unless safelisted with `@source inline("...")` (the v3 `safelist` config option is not supported in v4).
+- v3 → v4 renamed utilities: `shadow-sm`→`shadow-xs`, `shadow`→`shadow-sm`, `rounded-sm`→`rounded-xs`, `blur-sm`→`blur-xs`, `outline-none`→`outline-hidden`, `ring`(3px)→`ring-3`; bare `border` now uses `currentColor`, so always pass a border color.
 - Overusing `@apply` and losing the utility-first benefits
 - Conflicting styles due to class order assumptions
 - Huge HTML class lists with no structure
@@ -38,7 +41,7 @@ description: Use when designing/implementing UI with Tailwind CSS (layout, typog
 <button class="inline-flex items-center justify-center rounded-xl px-5 py-3
                bg-indigo-600 text-white font-medium
                hover:bg-indigo-500 active:bg-indigo-700
-               focus:outline-none focus:ring-2 focus:ring-indigo-400/60">
+               focus:outline-hidden focus:ring-2 focus:ring-indigo-400/60">
   Get started
 </button>
 ```

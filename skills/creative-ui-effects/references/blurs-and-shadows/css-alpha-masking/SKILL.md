@@ -12,7 +12,7 @@ description: Apply CSS alpha masking with linear-gradient for horizontal or vert
 
 ## Usage checklist
 - Apply the mask styles directly on the element or in a CSS class.
-- Always include both `mask-image` and `-webkit-mask-image` for Safari.
+- Include both `mask-image` and `-webkit-mask-image`; the prefixed copy is only needed for Chromium before 120 and Safari before 15.4.
 - Ensure the element has visible content; masks reveal/hide alpha only.
 
 ## Horizontal (left/right) fade
@@ -35,7 +35,7 @@ mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transp
 - Strength: change `transparent` to `rgba(0,0,0,0.2)` for softer fades.
 
 ## Common pitfalls
-- Forgetting the `-webkit-mask-image` fallback in Safari.
+- Forgetting the `-webkit-mask-image` fallback when older Chromium (<120) or Safari (<15.4) must be supported.
 - Expecting masks to work on elements with `overflow: hidden` but no visible content behind.
 
 ## Questions to ask when specs are missing

@@ -37,7 +37,10 @@ above avoids the full-stack teardown and is equally safe for data — either wor
 - Update deliberately but regularly (docs suggest at least monthly, so you never jump many
   versions at once) and read the release notes for breaking changes before **every** update, not
   just majors. For instances a business depends on, docs recommend trying the update on a
-  staging copy first. Official update guide:
+  staging copy first. **2.x → 3.0:** run **Settings → Migration Report** on the 2.x instance
+  first (3.x instances from 3.5.0 no longer show it); it lists workflows using removed nodes and
+  settings that changed. Breaking changes:
+  <https://docs.n8n.io/release-notes/v30-breaking-changes/>. Official update guide:
   <https://docs.n8n.io/deploy/host-n8n/keep-n8n-running/update-n8n>.
 
 ## Change a setting (env var)

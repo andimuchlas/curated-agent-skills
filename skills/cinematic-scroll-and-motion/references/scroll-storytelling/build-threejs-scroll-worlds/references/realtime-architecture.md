@@ -115,7 +115,7 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.0;
 renderer.setPixelRatio(Math.min(devicePixelRatio, quality.dpr));
 renderer.shadowMap.enabled = quality.shadows > 0;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.type = THREE.PCFShadowMap; // PCFSoftShadowMap is deprecated since r182; PCFShadowMap is soft
 ```
 
 Material QA is meaningless until output color space, tone mapping, exposure, environment intensity, and post-processing order are stable.
@@ -132,11 +132,11 @@ metalnessMap.colorSpace = THREE.NoColorSpace;
 aoMap.colorSpace = THREE.NoColorSpace;
 ```
 
-If the Three.js version predates `colorSpace`, use the equivalent `encoding` API and pin that version locally. Do not mix examples from different Three.js releases.
+If the Three.js version predates `colorSpace` (added in r152, replacing `encoding`), use the equivalent `encoding` API and pin that version locally. Do not mix examples from different Three.js releases.
 
 ### PBR setup checks
 
-- Duplicate the primary UV set into `uv2` when an AO map requires it and the asset lacks one.
+- Since r151, AO and light maps read the primary `uv` set by default. Only when the asset has a separate second UV set, set `aoMap.channel = 1` and provide it as `uv1` (the old `uv2` name was renamed in r152).
 - Process HDR environments through `PMREMGenerator` and dispose the source texture and generator after assignment.
 - Keep `normalScale` conservative, often `.25–.8` depending on authoring strength.
 - Use `alphaTest` for foliage and fences when soft transparency is unnecessary.
@@ -220,7 +220,8 @@ function damp(current, target, lambda, dt) {
 Clamp `dt` after a pause:
 
 ```js
-dt = Math.min(clock.getDelta(), 1 / 30);
+timer.update(timestamp); // THREE.Timer; Clock is deprecated since r183
+dt = Math.min(timer.getDelta(), 1 / 30);
 ```
 
 The exact state must update immediately on `scroll`, `pageshow`, `hashchange`, history restoration, and programmatic anchor navigation. The damped state may catch up visually.

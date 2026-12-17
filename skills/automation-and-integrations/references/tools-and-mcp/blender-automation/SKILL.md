@@ -122,7 +122,7 @@ def safe_set_bsdf_input(bsdf_node, socket_alias, value):
 
 def create_pbr_material(name, base_color=(0.8, 0.8, 0.8, 1.0), metallic=0.0, roughness=0.4, emission_color=(0,0,0,1), emission_strength=0.0):
     mat = bpy.data.materials.get(name) or bpy.data.materials.new(name=name)
-    mat.use_nodes = True
+    mat.use_nodes = True  # Required before 5.0; deprecated no-op in 5.x (materials always use nodes)
     nodes = mat.node_tree.nodes
     links = mat.node_tree.links
     nodes.clear()
@@ -227,9 +227,17 @@ def setup_turntable_camera(target_obj, distance=6.0, elevation_deg=25.0, frame_c
     empty.rotation_euler = (0, 0, math.radians(360))
     empty.keyframe_insert(data_path="rotation_euler", index=2, frame=frame_count + 1)
     
-    # Linear interpolation for seamless looping
-    if empty.animation_data and empty.animation_data.action:
-        for fcurve in empty.animation_data.action.fcurves:
+    # Linear interpolation for seamless looping.
+    # Blender 5.0 removed the legacy action.fcurves API; F-Curves live in the slot's channelbag (4.4+).
+    ad = empty.animation_data
+    if ad and ad.action:
+        if hasattr(ad.action, "fcurves"):  # Blender < 5.0
+            fcurves = ad.action.fcurves
+        else:
+            from bpy_extras import anim_utils
+            channelbag = anim_utils.action_get_channelbag_for_slot(ad.action, ad.action_slot)
+            fcurves = channelbag.fcurves if channelbag else []
+        for fcurve in fcurves:
             for kf in fcurve.keyframe_points:
                 kf.interpolation = 'LINEAR'
                 
@@ -244,7 +252,7 @@ def setup_turntable_camera(target_obj, distance=6.0, elevation_deg=25.0, frame_c
 ```python
 import bpy
 
-def configure_render_engine(engine='EEVEE_NEXT', samples=64, resolution=(1920, 1080)):
+def configure_render_engine(engine='EEVEE', samples=64, resolution=(1920, 1080)):
     scene = bpy.context.scene
     scene.render.resolution_x = resolution[0]
     scene.render.resolution_y = resolution[1]
@@ -256,7 +264,13 @@ def configure_render_engine(engine='EEVEE_NEXT', samples=64, resolution=(1920, 1
         scene.cycles.use_denoising = True
         scene.cycles.adaptive_threshold = 0.01
     else:
-        scene.render.engine = 'BLENDER_EEVEE_NEXT' if hasattr(bpy.types, 'RenderSettings') else 'BLENDER_EEVEE'
+        # EEVEE's identifier is BLENDER_EEVEE before 4.2 and again from 5.0; 4.2-4.x use BLENDER_EEVEE_NEXT.
+        for ident in ('BLENDER_EEVEE', 'BLENDER_EEVEE_NEXT'):
+            try:
+                scene.render.engine = ident
+                break
+            except TypeError:
+                continue
 ```
 
 ---

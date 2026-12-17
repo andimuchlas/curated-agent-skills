@@ -30,7 +30,7 @@ If something fits, use it and tell the user ("I found `Subworkflow: Parse RFC282
 
 ### 2. The Execute Workflow Trigger uses "Define Below" with typed fields — not passthrough
 
-The trigger has two input modes. **Default to "Define Below"** with explicit typed fields. Define Below is the only mode that gives callers a schema to fill — it's what lets an AI agent pass values via `$fromAI` and what lets structured callers map fields cleanly. Passthrough has no schema, so the trigger can't be wired as a clean agent tool and structured callers have nothing to bind to.
+The trigger has three input modes (`inputSource`: `workflowInputs` = "Define using fields below", `jsonExample` = "Define using JSON example", `passthrough` = "Accept all data"); the JSON-example mode also infers a typed schema, from a sample object. **Default to "Define Below"** with explicit typed fields. Define Below (or its JSON-example variant) is what gives callers a schema to fill — it's what lets an AI agent pass values via `$fromAI` and what lets structured callers map fields cleanly. Passthrough has no schema, so the trigger can't be wired as a clean agent tool and structured callers have nothing to bind to.
 
 Two exceptions, and only two:
 

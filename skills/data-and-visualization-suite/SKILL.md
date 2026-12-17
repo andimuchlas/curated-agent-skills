@@ -1,6 +1,6 @@
 ---
 name: data-and-visualization-suite
-description: Comprehensive data processing, database operations, and visualization suite. Covers PostgreSQL queries, execution plans, SQL translation, CSV data analysis, interactive D3.js charts, HTML5 Canvas infographics, Excalidraw architectural diagrams, and interactive web widgets. Use when writing or optimizing SQL, reading Postgres EXPLAIN plans, profiling a CSV, building a D3 chart, drawing an Excalidraw diagram, or making an HTML slide deck or single-file interactive artifact.
+description: Comprehensive data processing, database operations, and visualization suite. Covers PostgreSQL queries, execution plans, SQL translation, CSV data analysis, interactive D3.js charts, HTML5 Canvas infographics, Excalidraw architectural diagrams, and interactive web widgets. Use when writing or optimizing SQL, reading Postgres EXPLAIN plans, profiling a CSV, building a D3 chart, drawing an Excalidraw diagram, or making a browser-based HTML slide deck or single-file interactive artifact (for PowerPoint/PPTX decks use presentation-design-suite).
 ---
 
 # Data Engineering & Visualization Suite
@@ -26,5 +26,5 @@ When working with data or graphics, locate the corresponding topic in `reference
 | **d3js-visualization** | `diagrams-and-graphics/d3js-visualization` | Custom SVG charts, hierarchical treemaps, force-directed graphs, and dynamic scales with D3.js. |
 | **canvas-design** | `diagrams-and-graphics/canvas-design` | HTML5 Canvas and SVG visual posters, geometric balance, vector assets, and infographics. |
 | **excalidraw-diagram-generator** | `diagrams-and-graphics/excalidraw-diagram-generator` | Clean Excalidraw JSON schemas, system architecture topologies, and data flow diagrams. |
-| **frontend-slides** | `diagrams-and-graphics/frontend-slides` | Responsive web-native presentation slide decks with keyboard navigation and speaker notes. |
+| **frontend-slides** | `diagrams-and-graphics/frontend-slides` | Single-file HTML slide decks with keyboard navigation and speaker notes. Not for PowerPoint: use presentation-design-suite for .pptx. |
 | **web-artifacts-builder** | `diagrams-and-graphics/web-artifacts-builder` | Interactive single-file React/Tailwind web applications and dashboard widgets. |

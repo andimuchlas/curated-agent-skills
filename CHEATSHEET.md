@@ -1,6 +1,6 @@
 # Prompt Cheatsheet for curated-skills
 
-Quick prompt reference and trigger examples for each of the 16 Super-Skills. You can paste these prompts directly into your session with Google Antigravity (agy), Claude Code, or OpenAI Codex.
+Quick prompt reference and trigger examples for each of the 16 suites. Paste them into Claude Code, Google Antigravity, Gemini CLI, or OpenAI Codex.
 
 ---
 

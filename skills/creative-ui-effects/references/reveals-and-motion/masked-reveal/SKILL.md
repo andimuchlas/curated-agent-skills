@@ -65,7 +65,7 @@ html.js .masked-reveal.is-split {
 ```
 
 ## GSAP ScrollTrigger
-This helper avoids the paid SplitText plugin and keeps spaces intact.
+This helper keeps spaces intact without adding the SplitText plugin. SplitText is no longer paid: since GSAP 3.13 every plugin ships free in the public `gsap` package (`import { SplitText } from "gsap/SplitText"`), so use it instead when you need line splitting or its built-in masking.
 
 ```js
 document.documentElement.classList.add("js");

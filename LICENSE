@@ -22,18 +22,9 @@ SOFTWARE.
 
 ---
 
-### Third-Party Notices & Upstream Acknowledgments
-
-Portions of this software are derived from, adapted from, or inspired by the following open-source works:
-
-1. **MengTo/Skills** - Copyright (c) 2024 Meng To (MIT License)
-   https://github.com/MengTo/Skills
-2. **metal-fx & thinking-orbs** - Copyright (c) Jakub Antalík (MIT License)
-   https://github.com/Jakubantalik/metal-fx
-3. **Lenis Smooth Scroll** - Copyright (c) Darkroom Engineering (MIT License)
-   https://github.com/darkroomengineering/lenis
-4. **n8n MCP & Workflows** - Copyright (c) n8n community & czlonkowski (MIT License)
-   https://github.com/czlonkowski/n8n-mcp
-5. **Mobile UI & Flutter Community** - Copyright (c) ceorkm & community contributors (MIT License)
-   https://github.com/ceorkm/mobile-app-ui-design
-6. **Agent Skills & Engineering Playbook** - Copyright (c) Agent Skills open-source contributors
+This license covers the original work in this repository. Parts of the
+repository are adapted from third-party projects under their own licenses
+(MIT, BSD-3-Clause, SIL Open Font License 1.1). See THIRD_PARTY_NOTICES.md
+for which files come from where, and the licenses/ folder and each font's
+OFL.txt for the full license texts. Those files remain under their original
+licenses.

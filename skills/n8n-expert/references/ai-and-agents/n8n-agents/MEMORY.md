@@ -9,7 +9,7 @@ Memory node availability shifts between n8n versions, so confirm what's installe
 ## The two non-negotiables
 
 1. **Plumb a stable key through.** Memory buckets by whatever you bind to `sessionKey`. The Chat Trigger fills `sessionId` automatically. For other triggers, derive a stable identifier (Slack `thread_ts`, a webhook conversation ID, a generated UUID, a multi-tenant composite) and forward it to memory and any session-keyed tools. Without consistency across the same conversation, memory never matches.
-2. **Default to `memoryBufferWindow`.** It persists across executions via n8n's internal store, keyed on `sessionKey`, and is the right choice for nearly every chat agent. Reach for Postgres/Redis only when memory must be read **outside** the agent.
+2. **Default to `memoryBufferWindow`.** It persists across executions in the n8n process's memory, keyed on `sessionKey`, and is the right choice for most single-instance chat agents. It is lost on restart, a session idle for ~1 hour is cleared, and it does not work in queue mode or multi-main (workers don't share it). Reach for Postgres/Redis when any of those matter, or when memory must be read **outside** the agent.
 
 ---
 
@@ -17,7 +17,7 @@ Memory node availability shifts between n8n versions, so confirm what's installe
 
 ### `memoryBufferWindow` (the default)
 
-In-context memory of the last N exchanges, persisted across executions via n8n's store.
+In-context memory of the last N exchanges, kept across executions in the n8n process's memory (not across restarts or queue-mode workers).
 
 ```json
 {
@@ -54,7 +54,7 @@ Reach for these only when memory must be queried or read **outside** the agent: 
 }
 ```
 
-**Wrong for** the default chat case — `memoryBufferWindow` already survives across executions and is the cleaner pick.
+**Wrong for** the default single-instance chat case — `memoryBufferWindow` already survives across executions and is the cleaner pick. **Right for** queue mode / multi-main, or when history must survive restarts.
 
 ---
 

@@ -49,9 +49,10 @@ chmod 600 .env
   without the matching key. To recover the auto-generated one if you ever need it:
   `docker compose exec n8n cat /home/node/.n8n/config`.
 - **Never "rotate" the key by just editing `.env`** — that's the lose-it-or-change-it failure
-  above. Real rotation is a formal, one-way feature (UI: Settings → Data Encryption Keys, behind
-  the `N8N_ENV_FEAT_ENCRYPTION_KEY_ROTATION` flag; full DB backup required first; records
-  re-encrypt lazily): <https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/rotate-encryption-keys>.
+  above. Real rotation is a formal feature (UI: Settings → Data Encryption Keys; on by default
+  in n8n ≥ 3.0, opt-in on 2.x via
+  the `N8N_ENV_FEAT_ENCRYPTION_KEY_ROTATION` flag, and only reversible from 2.40.3; full DB backup required first;
+  records re-encrypt lazily): <https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/rotate-encryption-keys>.
 
 ## Hardening checklist
 
@@ -63,13 +64,13 @@ toggles to apply based on the user's needs.
 | `N8N_ENCRYPTION_KEY` set explicitly | ✓ | Key lives in your secret store, not just a volume |
 | `N8N_SECURE_COOKIE=true` + `N8N_PROXY_HOPS=1` + `N8N_PROTOCOL=https` | ✓ | Login cookie only over HTTPS; n8n trusts Caddy's `X-Forwarded-*`. (Get these wrong and secure-cookie can lock you out.) |
 | `WEBHOOK_URL` / `N8N_EDITOR_BASE_URL` = the public HTTPS URL | ✓ | Otherwise n8n hands out `http://localhost:5678/...` webhook & OAuth-callback URLs |
-| `N8N_DIAGNOSTICS_ENABLED=false` | ✓ | Turns off anonymous telemetry (side effect: also disables the Code node's "Ask AI"). For full outbound isolation (update pings, template fetches) see <https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/isolate-n8n> |
+| `N8N_DIAGNOSTICS_ENABLED=false` | ✓ | Turns off anonymous telemetry (side effect on 2.x: also disables the Code node's "Ask AI", which n8n 3.0 removed). For full outbound isolation (update pings, template fetches) see <https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/isolate-n8n> |
 | `N8N_BLOCK_ENV_ACCESS_IN_NODE=true` | ✓ | Code-node/expressions can't read `process.env` (your container secrets). Relax only if a workflow genuinely needs an env var. |
-| `N8N_DEFAULT_BINARY_DATA_MODE` set explicitly | ✓ | Default keeps binary data **in memory**. Single → `filesystem` (files to disk, not RAM/SQLite). Queue → `database` (filesystem is unsupported in queue mode; S3/Azure need Enterprise) — see `QUEUE_MODE.md` |
+| `N8N_DEFAULT_BINARY_DATA_MODE` set explicitly | ✓ | The in-memory `default` mode was removed in n8n 2.0; the implicit default is `filesystem` in regular mode and `database` in queue mode. Setting it explicitly documents intent. Single → `filesystem` (files to disk, not RAM/SQLite). Queue → `database` (filesystem is unsupported in queue mode; S3/Azure need Enterprise) — see `QUEUE_MODE.md` |
 | Execution-data pruning (`EXECUTIONS_DATA_PRUNE` + `_MAX_AGE` + `_PRUNE_MAX_COUNT`) | ✓ | Caps disk/DB growth and how long run data (which can contain PII) is retained |
 | Internal ports never published (5678/5432/6379) | ✓ | Only Caddy is internet-facing |
 | `N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true` | optional | Forces `0600` on the settings file in `~/.n8n` (default `false`) |
-| `N8N_RUNNERS_ENABLED=true` | ✓ | Moves Code-node execution into a task runner (no-op on n8n ≥ 2.0, where runners are always on). The default **internal** mode is a child process of n8n with the same user and access, which is not isolation. The docs reserve it for instances without sensitive data. Real isolation is an **external** `n8nio/runners` sidecar (`N8N_RUNNERS_MODE=external`), which is also the only way Python Code nodes run on the stock image. Setup, queue-mode pairing and verification: `TASK_RUNNERS.md`. Hardening: <https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/harden-task-runners> |
+| `N8N_RUNNERS_ENABLED=true` | ✓ | Moves Code-node execution into a task runner (deprecated no-op on n8n ≥ 2.0, where runners are always on). The default **internal** mode (deprecated; to be removed in a future version) is a child process of n8n with the same user and access, which is not isolation. The docs reserve it for instances without sensitive data. Real isolation is an **external** `n8nio/runners` sidecar (`N8N_RUNNERS_MODE=external`), which is also the only way Python Code nodes run on the stock image. Setup, queue-mode pairing and verification: `TASK_RUNNERS.md`. Hardening: <https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/harden-task-runners> |
 | Code-node module allowlists left at defaults | ✓ | JS: `NODE_FUNCTION_ALLOW_BUILTIN` / `NODE_FUNCTION_ALLOW_EXTERNAL`. Python: `N8N_RUNNERS_STDLIB_ALLOW` / `N8N_RUNNERS_EXTERNAL_ALLOW`, empty by default, so even `import json` is rejected. Allow specific modules only, never `*` on a multi-user box (Python `*` includes `os`/`subprocess`/`socket`). In internal mode they are env vars on n8n. **In external mode they are `env-overrides` in the sidecar's `/etc/n8n-task-runners.json`**, not container env vars. See `TASK_RUNNERS.md`: <https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/enable-modules-in-code-node> |
 | `N8N_SSRF_PROTECTION_ENABLED=true` | optional | Off by default (newer n8n only). Stops HTTP-type nodes from reaching loopback/private/link-local ranges — i.e. Docker-network neighbors like `postgres:5432` and cloud metadata IPs. Enable on multi-user boxes; allowlist genuinely-needed internal hosts via `N8N_SSRF_ALLOWED_HOSTNAMES`/`_ALLOWED_IP_RANGES`: <https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/enable-ssrf-protection> |
 | `NODES_EXCLUDE` | optional | Execute Command is already blocked by default (setting `NODES_EXCLUDE=[]` would *re-enable* it). To block more, JSON-array syntax: `NODES_EXCLUDE=["n8n-nodes-base.readWriteFile"]` — <https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/block-specific-nodes> |

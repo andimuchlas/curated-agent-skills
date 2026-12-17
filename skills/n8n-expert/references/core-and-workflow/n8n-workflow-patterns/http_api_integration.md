@@ -182,43 +182,35 @@ return issues
 
 ### 2. Bearer Token (Most Common)
 **Setup**: Create credential
-```javascript
-{
-  authentication: "predefinedCredentialType",
-  nodeCredentialType: "httpHeaderAuth",
-  headerAuth: {
-    name: "Authorization",
-    value: "Bearer YOUR_TOKEN"
-  }
-}
-```
+Credential type "Header Auth" (`httpHeaderAuth`) with Name `Authorization`, Value `Bearer YOUR_TOKEN`
+(or the dedicated "Bearer Auth" credential, `httpBearerAuth`).
 
-**Access in workflow**:
+**Access in workflow** (generic credential types use `genericCredentialType` + `genericAuthType`;
+`predefinedCredentialType` + `nodeCredentialType` is for service credentials such as `slackApi`):
 ```javascript
 {
-  authentication: "predefinedCredentialType",
-  nodeCredentialType: "httpHeaderAuth"
+  authentication: "genericCredentialType",
+  genericAuthType: "httpHeaderAuth"
 }
 ```
 
 ### 3. API Key (Header or Query)
-**Header auth**:
+Put the key in a credential, not in header/query parameters (there is no `$credentials` in
+parameter expressions, and static keys in parameters are stored in plain workflow JSON).
+
+**Header auth** (Header Auth credential, Name `X-API-Key`):
 ```javascript
 {
-  sendHeaders: true,
-  headerParameters: {
-    "X-API-Key": "={{$credentials.apiKey}}"
-  }
+  authentication: "genericCredentialType",
+  genericAuthType: "httpHeaderAuth"
 }
 ```
 
-**Query auth**:
+**Query auth** (Query Auth credential, Name `api_key`):
 ```javascript
 {
-  sendQuery: true,
-  queryParameters: {
-    "api_key": "={{$credentials.apiKey}}"
-  }
+  authentication: "genericCredentialType",
+  genericAuthType: "httpQueryAuth"
 }
 ```
 
@@ -226,8 +218,8 @@ return issues
 **Setup**: Create "Basic Auth" credential
 ```javascript
 {
-  authentication: "predefinedCredentialType",
-  nodeCredentialType: "httpBasicAuth"
+  authentication: "genericCredentialType",
+  genericAuthType: "httpBasicAuth"
 }
 ```
 
@@ -241,8 +233,8 @@ return issues
 
 ```javascript
 {
-  authentication: "predefinedCredentialType",
-  nodeCredentialType: "oAuth2Api"
+  authentication: "genericCredentialType",
+  genericAuthType: "oAuth2Api"
 }
 ```
 
@@ -652,8 +644,8 @@ headerParameters: {
 
 ### ✅ Correct: Use credentials system
 ```javascript
-authentication: "predefinedCredentialType",
-nodeCredentialType: "httpHeaderAuth"
+authentication: "genericCredentialType",
+genericAuthType: "httpHeaderAuth"
 ```
 
 ### 3. ❌ Wrong: No error handling

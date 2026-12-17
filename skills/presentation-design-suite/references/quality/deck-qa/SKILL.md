@@ -45,7 +45,7 @@ WARN  slide  8  16 text run(s) below 14 pt (smallest 12 pt, normalized to a 13.3
 | Hand-typed slide/section numbers vs real position; duplicates | ERROR | Numbers drift when slides are moved |
 | Embedded or linked OLE objects | ERROR | Render blank/as icons on other machines and in PDF |
 | Placeholder text ("lorem", "[isi ...]", "TODO", "click to add") | ERROR | Unfinished content |
-| Text below 14 pt (normalized to a 13.33 in slide width, so 20 in Canva pages are judged fairly) | WARN | Unreadable when projected |
+| Text below 14 pt (normalized to a 13.33 in slide width, so 20 in Canva pages are judged fairly; short footer label and slide number in the bottom 12% are exempt) | WARN | Unreadable when projected |
 | > 80 words per slide; > 7 paragraphs in one box | WARN | Slide is a document |
 | No title ≥ 24 pt on a content slide; same title twice in a row | WARN | Structure and story |
 | > 3 font families; > 2 saturated text colors | WARN | Visual inconsistency |

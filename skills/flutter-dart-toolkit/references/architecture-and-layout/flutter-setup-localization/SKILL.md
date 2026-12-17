@@ -57,15 +57,16 @@ Create a new file named `l10n.yaml` in the root directory of the Flutter project
 arb-dir: lib/l10n
 template-arb-file: app_en.arb
 output-localization-file: app_localizations.dart
-synthetic-package: true
 ```
+
+The generated `app_localizations.dart` is written into the source tree (here `lib/l10n/`; override with `output-dir`). The old synthetic `package:flutter_gen` package is gone since Flutter 3.32: do not set `synthetic-package: true` or import `package:flutter_gen/...`.
 
 ### 4. Configure the App Entry Point
 Import the generated localizations and the `flutter_localizations` library in your `main.dart`. Inject the delegates and supported locales into your `MaterialApp` or `CupertinoApp`.
 
 ```dart
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart'; // Adjust path if synthetic-package is false
+import 'l10n/app_localizations.dart'; // generated into lib/l10n/ (relative import from lib/main.dart)
 
 // ... inside build method
 return MaterialApp(
@@ -82,6 +83,8 @@ return MaterialApp(
   home: const MyHomePage(),
 );
 ```
+
+> **Flutter 3.50+ (`material_ui`):** the in-framework Material/Cupertino libraries are deprecated in favor of `package:material_ui` / `package:cupertino_ui`, which also own the Material/Cupertino localizations. After migrating (`dart fix --apply --code=migrate_design_widgets`), drop the `flutter_localizations` import (or restrict it with `show GlobalWidgetsLocalizations`) and use `localizationsDelegates: [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates]`. Flutter 3.50.2+ `gen-l10n` emits the `material_ui` delegates automatically. See https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui
 
 ## Implementation Workflow
 
@@ -176,14 +179,13 @@ Use the `select` syntax for conditional strings, such as gendered text.
 arb-dir: lib/l10n
 template-arb-file: app_en.arb
 output-localization-file: app_localizations.dart
-synthetic-package: true
 use-escaping: true
 ```
 
 ### Complete Widget Implementation
 ```dart
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:my_app/l10n/app_localizations.dart'; // generated source in lib/l10n/
 
 class GreetingWidget extends StatelessWidget {
   final String userName;

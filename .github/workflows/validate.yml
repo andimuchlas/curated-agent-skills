@@ -8,15 +8,53 @@ on:
 
 jobs:
   validate:
+    name: Structure, scripts, installer (Linux)
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
-          python-version: '3.11'
+          python-version: '3.12'
 
-      - name: Run Skills Validation
+      - name: Validate skill structure
         run: python scripts/validate.py
+
+      - name: Measure token footprint
+        run: python scripts/token_report.py
+
+      - name: Install script dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq pandoc
+          pip install -q pytest python-pptx pyyaml python-docx sympy
+
+      - name: Smoke-test bundled scripts
+        run: pytest tests -q
+
+      - name: Test install.sh
+        run: bash tests/test_install.sh
+
+      - name: Test install_fonts.sh
+        run: |
+          XDG_DATA_HOME="$RUNNER_TEMP/xdg" bash skills/presentation-design-suite/assets/fonts/install_fonts.sh
+          test "$(ls "$RUNNER_TEMP/xdg/fonts/presentation-design-suite" | wc -l)" -eq 10
+
+  installer-windows:
+    name: install.ps1 (Windows)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Test install.ps1
+        shell: pwsh
+        run: ./tests/test_install.ps1
+
+  latex:
+    name: Compile LaTeX manuscript template
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: xu-cheng/latex-action@v4
+        with:
+          root_file: article.tex
+          working_directory: skills/document-master-suite/references/research/academic-manuscript/templates

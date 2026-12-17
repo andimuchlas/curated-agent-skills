@@ -1,0 +1,253 @@
+{
+ "_note": "Each case: a realistic user prompt and the skill that should load first. 'expect' may list several acceptable skills. 'none' means no skill from this repo should load. Cases marked 'confusable' sit between two suites on purpose. Prompts carry enough context to act on, so the measurement is routing, not whether the model first asks for missing input.",
+ "cases": [
+  {
+   "prompt": "buatkan slide pptx untuk sidang skripsi saya tentang sistem irigasi otomatis",
+   "expect": [
+    "presentation-design-suite"
+   ]
+  },
+  {
+   "prompt": "rapikan deck PowerPoint diseminasi ini, nomor slidenya berantakan dan belum ada daftar isi",
+   "expect": [
+    "presentation-design-suite"
+   ]
+  },
+  {
+   "prompt": "Make a single-file HTML slide deck I can open in the browser for my 10 minute meetup talk 'Why we moved from REST to tRPC'. Six slides: problem, old setup, new setup, migration steps, results (build time 4 min to 90 s), lessons.",
+   "expect": [
+    "data-and-visualization-suite"
+   ],
+   "confusable": "presentation-design-suite"
+  },
+  {
+   "prompt": "Create a 12-slide investor pitch deck as a .pptx for TaniLink, a marketplace connecting 3,000 smallholder farmers with restaurants in West Java. Traction: 40 restaurant clients, Rp 1.2 billion GMV last quarter, 18% monthly growth. Raising Rp 8 billion seed.",
+   "expect": [
+    "presentation-design-suite"
+   ]
+  },
+  {
+   "prompt": "carikan jurnal Q1 yang mendukung teori bahwa irigasi tetes meningkatkan hasil panen, cek DOI-nya valid",
+   "expect": [
+    "document-master-suite"
+   ],
+   "confusable": "automation-and-integrations"
+  },
+  {
+   "prompt": "Research and compare Supabase, Firebase and Appwrite for our 3-person startup backend (auth, Postgres or document DB, storage, pricing at 50k MAU, self-hosting). Use current sources and give a recommendation with confidence levels.",
+   "expect": [
+    "automation-and-integrations"
+   ],
+   "confusable": "document-master-suite"
+  },
+  {
+   "prompt": "Tulis laporan eksekutif 2 halaman tentang hasil uji coba aplikasi pencatatan panen: 120 petani di 4 desa, 3 bulan, 78% masih aktif di bulan ke-3, waktu pencatatan turun dari 25 menjadi 6 menit per hari, 2 bug kritis sinkronisasi offline. Tanpa basa-basi, untuk kepala dinas.",
+   "expect": [
+    "document-master-suite"
+   ]
+  },
+  {
+   "prompt": "In my paper I wrote that continuous compounding gives (1+r/n)^(nt) = e^(rt) for finite n. Verify this formula and the derivation before I submit to the journal.",
+   "expect": [
+    "document-master-suite"
+   ]
+  },
+  {
+   "prompt": "Write the related work section (LaTeX, with BibTeX entries using real DOIs) for my journal paper on incremental path planning for real-time road navigation, covering Dijkstra, A*, D*, D* Lite, LPA*, and recent traffic-aware routing studies.",
+   "expect": [
+    "document-master-suite"
+   ]
+  },
+  {
+   "prompt": "Check whether these references exist and are not retracted before I submit: (1) LeCun, Bengio, Hinton 2015 'Deep learning', Nature, doi 10.1038/nature14539; (2) Koenig & Likhachev 2002 'D* Lite', AAAI; (3) Wakefield et al. 1998, The Lancet, doi 10.1016/S0140-6736(97)11096-0.",
+   "expect": [
+    "document-master-suite"
+   ]
+  },
+  {
+   "prompt": "set up Material 3 dynamic color and dark theme in my Jetpack Compose app",
+   "expect": [
+    "android-development-suite"
+   ],
+   "confusable": "design-and-ui-systems"
+  },
+  {
+   "prompt": "how should I structure ViewModel, repository and Hilt modules in my Android app",
+   "expect": [
+    "android-development-suite"
+   ]
+  },
+  {
+   "prompt": "My Jetpack Compose LazyColumn of 500 order cards recomposes every item on each scroll and drops frames. Items are a List<Order> data class with a var status field, and I pass a lambda onClick = { vm.open(order) }. How do I fix it?",
+   "expect": [
+    "android-development-suite"
+   ]
+  },
+  {
+   "prompt": "In my Android app I made `object ApiClient { val retrofit = Retrofit.Builder()... }` and call ApiClient.retrofit from ViewModels. Is a Kotlin object singleton OK here, or should I move to Hilt? Show the refactor.",
+   "expect": [
+    "android-development-suite"
+   ]
+  },
+  {
+   "prompt": "design a clean landing page hero with Tailwind for a SaaS, it should not look AI-generated",
+   "expect": [
+    "design-and-ui-systems"
+   ]
+  },
+  {
+   "prompt": "fix this RenderFlex overflowed by 42 pixels error in my Flutter Row",
+   "expect": [
+    "flutter-dart-toolkit"
+   ]
+  },
+  {
+   "prompt": "build a RAG chatbot over our PDF manuals using pgvector",
+   "expect": [
+    "ai-engineering-suite"
+   ]
+  },
+  {
+   "prompt": "chunking strategy and embeddings for ingesting 10k markdown docs into Cloudflare Vectorize",
+   "expect": [
+    "ai-engineering-suite"
+   ]
+  },
+  {
+   "prompt": "We have 20k labeled customer support tickets. Plan a LoRA fine-tune of a small open model to draft replies, including data split, hyperparameters, and how to evaluate it against our current prompt-only baseline.",
+   "expect": [
+    "ai-engineering-suite"
+   ]
+  },
+  {
+   "prompt": "Our RAG chatbot over 2,000 HR policy PDFs gives wrong answers about half the time. We use 1,000-token chunks, OpenAI embeddings and top-3 cosine search. Set up an evaluation that tells us whether retrieval or generation is the problem.",
+   "expect": [
+    "ai-engineering-suite"
+   ]
+  },
+  {
+   "prompt": "train a model to predict crop yield from sensor data, I am worried about data leakage",
+   "expect": [
+    "ai-engineering-suite"
+   ]
+  },
+  {
+   "prompt": "buat workflow n8n yang menerima webhook lalu kirim ke Telegram",
+   "expect": [
+    "n8n-expert"
+   ],
+   "confusable": "automation-and-integrations"
+  },
+  {
+   "prompt": "In my n8n workflow, a Set node after the Webhook node uses the expression {{$json.body.name}} and it returns undefined, but the webhook payload is {\"name\": \"Budi\"}. Why, and how do I fix it?",
+   "expect": [
+    "n8n-expert"
+   ]
+  },
+  {
+   "prompt": "self-host n8n in queue mode with Redis and workers",
+   "expect": [
+    "n8n-expert"
+   ]
+  },
+  {
+   "prompt": "build a Telegram bot in Python that replies with the weather",
+   "expect": [
+    "automation-and-integrations"
+   ]
+  },
+  {
+   "prompt": "Build an MCP server in TypeScript that exposes our internal inventory REST API (GET /items, GET /items/:id, POST /orders) as tools for Claude, with input schemas and auth via an API key env var.",
+   "expect": [
+    "automation-and-integrations"
+   ]
+  },
+  {
+   "prompt": "audit this Express API for SQL injection and IDOR",
+   "expect": [
+    "security-guard-suite"
+   ]
+  },
+  {
+   "prompt": "my LLM agent reads emails and can send them, check it for prompt injection risks",
+   "expect": [
+    "security-guard-suite"
+   ],
+   "confusable": "ai-engineering-suite"
+  },
+  {
+   "prompt": "add a smooth scroll with Lenis and pin the sections with GSAP ScrollTrigger",
+   "expect": [
+    "cinematic-scroll-and-motion"
+   ]
+  },
+  {
+   "prompt": "add a liquid metal animated border around the pricing card",
+   "expect": [
+    "creative-ui-effects"
+   ]
+  },
+  {
+   "prompt": "realistic ocean water with waves in three.js",
+   "expect": [
+    "threejs-world-builder"
+   ]
+  },
+  {
+   "prompt": "isometric action RPG in the browser with three.js, enemies need AI and hitboxes",
+   "expect": [
+    "game-development-suite"
+   ],
+   "confusable": "threejs-world-builder"
+  },
+  {
+   "prompt": "This Postgres query takes 9 seconds: SELECT * FROM orders o JOIN customers c ON c.id = o.customer_id WHERE o.created_at > now() - interval '7 days' AND c.region = 'jabar'. EXPLAIN ANALYZE shows Seq Scan on orders (rows=4.2M, actual time=8700ms). How do I fix it?",
+   "expect": [
+    "data-and-visualization-suite"
+   ]
+  },
+  {
+   "prompt": "Draw an Excalidraw diagram of our architecture: Android app and web app call an API gateway, which routes to an auth service, an orders service (Postgres), and a notification service that consumes from Redis queues and sends FCM pushes.",
+   "expect": [
+    "data-and-visualization-suite"
+   ]
+  },
+  {
+   "prompt": "we keep getting a flaky failing test, help me find the root cause systematically",
+   "expect": [
+    "software-engineering-suite"
+   ]
+  },
+  {
+   "prompt": "Before we code it, write a spec and break into tasks this feature: farmers can export their harvest records as CSV or PDF from the Android app, filtered by date range and crop, with exports over 10k rows generated in the background and emailed.",
+   "expect": [
+    "software-engineering-suite"
+   ]
+  },
+  {
+   "prompt": "Review this design from a pull request: to send two kinds of email, the author added an EmailStrategy interface, an AbstractEmailFactory, a StrategyRegistry singleton and a plugin loader. Is this abstraction worth it, or should it be simpler?",
+   "expect": [
+    "software-engineering-suite",
+    "engineering-principles"
+   ]
+  },
+  {
+   "prompt": "what is the capital of Australia?",
+   "expect": [
+    "none"
+   ]
+  },
+  {
+   "prompt": "translate 'good morning' into Japanese",
+   "expect": [
+    "none"
+   ]
+  },
+  {
+   "prompt": "explain what a closure is in JavaScript in two sentences",
+   "expect": [
+    "none"
+   ]
+  }
+ ]
+}

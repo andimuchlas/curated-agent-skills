@@ -1,6 +1,6 @@
 ---
 name: design-and-ui-systems
-description: Comprehensive UI design, typography, layout, and visual craft suite. Covers anti-AI slop quality gates, Awwwards-quality web aesthetics, Tailwind CSS component patterns, design tokens, brand guidelines, glassmorphism, skeuomorphism, and high-converting landing pages. Use when designing or reviewing a UI, landing page, design tokens, typography, or Tailwind components, or when output looks generic or AI-made.
+description: Comprehensive UI design, typography, layout, and visual craft suite. Covers anti-AI slop quality gates, Awwwards-quality web aesthetics, Tailwind CSS component patterns, design tokens, brand guidelines, glassmorphism, skeuomorphism, and high-converting landing pages. Use when designing or reviewing a web UI, landing page, design tokens, typography, or Tailwind components, or when output looks generic or AI-made. For native Android (Compose, Material 3) use android-development-suite; for Flutter use flutter-dart-toolkit.
 ---
 
 # Premium UI Design & Aesthetics Suite

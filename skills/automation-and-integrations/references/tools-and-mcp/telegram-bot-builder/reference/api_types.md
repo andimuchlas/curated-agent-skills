@@ -24,6 +24,8 @@
 
 
 > Based on Bot API 9.4 (February 2026). All types are JSON-serialized objects.
+>
+> Bot API has since moved to 10.x (10.5, November 2026: guest mode, rich messages, ephemeral messages, HTML widgets, `setMySettings`). Breaking changes since 9.4: `getMe` now returns `BotFullInfo`, and the getMe-only bot fields (such as `can_join_groups`, `can_read_all_group_messages`, `supports_inline_queries`) were removed from `User`; `StoryAreaPosition` was renamed `AreaPosition`; polls may have a single option. Check https://core.telegram.org/bots/api-changelog before relying on this snapshot.
 
 ---
 

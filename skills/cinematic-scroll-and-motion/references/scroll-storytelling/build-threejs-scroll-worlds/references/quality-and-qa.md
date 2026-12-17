@@ -107,7 +107,7 @@ Run a neutral material-debug pass before judging the final grade.
 
 - Compare a checker texture across hero surfaces and nearby props.
 - Check texture scale at the closest camera endpoint.
-- Confirm AO maps have valid `uv2` data.
+- Confirm AO maps sample valid UV data: the primary `uv` set by default (r151+), or `uv1` when `aoMap.channel = 1`.
 - Inspect atlas padding and mip bleed at oblique angles.
 - Confirm anisotropy is used on floors, roads, or labels that need it rather than globally.
 

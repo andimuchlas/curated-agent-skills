@@ -33,6 +33,7 @@ x-n8n-env: &n8n-env
   QUEUE_BULL_REDIS_HOST: redis
   QUEUE_BULL_REDIS_PORT: "6379"
   QUEUE_HEALTH_CHECK_ACTIVE: "true"
+  # n8n 2.x only: removed in 3.0, where manual executions always run on workers.
   OFFLOAD_MANUAL_EXECUTIONS_TO_WORKERS: "true"
   # --- the encryption key: identical for main + all workers; BACK IT UP ---
   N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY}

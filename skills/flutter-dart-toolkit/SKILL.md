@@ -9,6 +9,8 @@ A consolidated toolkit for building, testing, optimizing, and maintaining produc
 
 When working on Flutter or Dart tasks, locate the corresponding guide in `references/<category>/<topic>/SKILL.md`.
 
+> **Version note (Flutter 3.50, December 2026):** Material and Cupertino now ship as the standalone packages `material_ui` and `cupertino_ui`; the in-framework `package:flutter/material.dart` and `package:flutter/cupertino.dart` libraries are deprecated as of 3.50. The examples in these guides still use the legacy imports, which keep working with deprecation warnings. For new or migrated code, run `dart fix --apply --code=migrate_design_widgets` (or `flutter pub add material_ui` and import `package:material_ui/material_ui.dart`). Migration guide: https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui
+
 ---
 
 ## Catalog & Quick Navigation

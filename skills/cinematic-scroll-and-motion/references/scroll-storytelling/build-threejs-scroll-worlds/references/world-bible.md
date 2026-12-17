@@ -204,7 +204,7 @@ Check materials under:
 - the closest authored camera;
 - mobile DPR and compressed-texture output.
 
-Look for swimming UVs, inconsistent texel density, inverted normals, black AO from missing `uv2`, over-strong normal maps, sRGB data textures, and metallic dielectrics.
+Look for swimming UVs, inconsistent texel density, inverted normals, black AO from a missing or wrong AO UV channel (`uv` by default since r151; `uv1` replaced `uv2`), over-strong normal maps, sRGB data textures, and metallic dielectrics.
 
 ## 7. Lighting and atmosphere ledger
 

@@ -150,7 +150,7 @@ Use when logic lives next to the data and runs under the user's account without 
 - Read/write ranges in bulk: `range.getValues()` / `range.setValues(rows)`, never per-cell loops.
 - Executions are time-limited (about 6 minutes); checkpoint progress in `PropertiesService.getScriptProperties()` and resume on the next time-driven trigger (`ScriptApp.newTrigger("job").timeBased().everyHours(1).create()`).
 - Guard concurrent trigger runs with `LockService.getScriptLock().tryLock(30000)`.
-- Version control with `clasp` (`clasp clone <scriptId>`, `clasp push`).
+- Version control with `clasp` (3.x: `clasp clone-script <scriptId>`, `clasp push`; 2.x used `clasp clone`).
 
 ## Checklist
 - [ ] Identity matches the job (user OAuth vs SA vs SA+DWD).
@@ -163,6 +163,7 @@ Use when logic lives next to the data and runs under the user's account without 
 
 ## Pitfalls
 - "File not found" with a service account usually means the file was never shared with the SA email.
+- `403 storageQuotaExceeded` when a service account creates or uploads a file: service accounts have no Drive storage quota of their own. Create files in a shared drive the SA is a member of (with `supportsAllDrives=True`), or impersonate a user via DWD.
 - DWD 401 `unauthorized_client`: scopes requested in code are not a subset of the ones authorized in the Admin console.
 - `values.get` drops trailing blank cells; pad rows before indexing columns.
 - Numbers and dates come back formatted as strings unless `valueRenderOption="UNFORMATTED_VALUE"`.

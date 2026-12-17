@@ -6,7 +6,7 @@ Usage:
 
 Generates: title slide, agenda (daftar isi), a divider per section with agenda progress, content slides,
 closing slide. Slide numbers, section numbers, and agenda are computed, never typed by hand.
-Slide types: bullets, numbered, two-column, image, chart, table, key-number, comparison.
+Slide types: bullets, numbered, two-column, image, image-pair, chart, table, key-number, comparison.
 See ../SKILL.md for the outline format. Prints fit warnings; --strict makes them errors (exit 1).
 """
 import argparse
@@ -147,11 +147,12 @@ def bullets(slide, items, theme, x, y, w, h, where, start=None):
     return size
 
 
-def picture_fit(slide, path, x, y, w, h, crop=False):
+def picture_fit(slide, path, x, y, w, h, crop=False, valign="middle"):
+    """Place an image in a box; returns the placed (width, height) in inches."""
     if not os.path.exists(path):
         WARNINGS.append(f"image not found: {path}")
         rect(slide, x, y, w, h, RGBColor(0xEE, 0xEE, 0xEE))
-        return
+        return w, h
     px_w, px_h = Image.from_file(path).size
     if crop:  # fill the box and crop the overflow (editorial photos)
         pic = slide.shapes.add_picture(path, Inches(x), Inches(y), Inches(w), Inches(h))
@@ -163,13 +164,16 @@ def picture_fit(slide, path, x, y, w, h, crop=False):
             c = (1 - img_ratio / box_ratio) / 2
             pic.crop_top = pic.crop_bottom = c
         dpi = px_w * (1 - 2 * pic.crop_left) / w
+        dw, dh = w, h
     else:     # fit inside the box, keep aspect ratio, center
         scale = min(w / px_w, h / px_h)
         dw, dh = px_w * scale, px_h * scale
-        slide.shapes.add_picture(path, Inches(x + (w - dw) / 2), Inches(y + (h - dh) / 2), Inches(dw), Inches(dh))
+        dy = 0 if valign == "top" else (h - dh) / 2
+        slide.shapes.add_picture(path, Inches(x + (w - dw) / 2), Inches(y + dy), Inches(dw), Inches(dh))
         dpi = px_w / dw
     if dpi < 120:
         WARNINGS.append(f"{os.path.basename(path)}: only ~{int(dpi)} px per inch at this size; use a higher-resolution image")
+    return dw, dh
 
 
 # ---------- chrome (repeated elements) ----------
@@ -400,6 +404,31 @@ class Deck:
             tf = textbox(s, M, top + box_h - cap_h + 0.1, W - 2 * M, cap_h)
             add_para(tf, spec["caption"], self.t, self.t["type"]["caption"], "muted", first=True, align=PP_ALIGN.CENTER)
 
+    def c_image_pair(self, s, spec, top, box_h, where):
+        """Two images side by side (before/after, A vs B), each with an optional caption."""
+        pair = spec.get("images", [])
+        if len(pair) != 2:
+            WARNINGS.append(f"{where}: image-pair needs exactly 2 images, got {len(pair)}")
+            return
+        gap = 0.4
+        col_w = (W - 2 * M - gap) / 2
+        cap_h = 0.6 if any(p.get("caption") for p in pair) else 0
+        lab_h = 0.5 if any(p.get("label") for p in pair) else 0
+        avail_h = box_h - cap_h - lab_h
+        # one shared height so both images line up; limited by the narrower aspect ratio
+        sizes = [Image.from_file(p["image"]).size if os.path.exists(p["image"]) else (4, 3) for p in pair]
+        img_h = min(avail_h, *(col_w * ph / pw for pw, ph in sizes))
+        y0 = top + lab_h + (avail_h - img_h) / 2
+        for i, item in enumerate(pair):
+            x = M + i * (col_w + gap)
+            if item.get("label"):
+                tf = textbox(s, x, y0 - lab_h, col_w, 0.45)
+                add_para(tf, item["label"], self.t, self.t["type"]["body_min"], "accent" if i else "muted", True, first=True)
+            picture_fit(s, item["image"], x, y0, col_w, img_h, valign="top")
+            if item.get("caption"):
+                tf = textbox(s, x, y0 + img_h + 0.1, col_w, cap_h)
+                add_para(tf, item["caption"], self.t, self.t["type"]["caption"], "muted", first=True, align=PP_ALIGN.CENTER)
+
     def c_key_number(self, s, spec, top, box_h, where):
         t, ty = self.t, self.t["type"]
         stats = spec.get("stats") or [{"value": spec["value"], "label": spec.get("label", "")}]
@@ -533,6 +562,8 @@ def main():
         for key in ("image", "cover_image", "template"):
             if spec.get(key) and not os.path.isabs(spec[key]):
                 spec[key] = os.path.join(base, spec[key])
+        for item in spec.get("images", []) or []:
+            resolve(item)
         return spec
 
     outline = load_outline(args.outline)

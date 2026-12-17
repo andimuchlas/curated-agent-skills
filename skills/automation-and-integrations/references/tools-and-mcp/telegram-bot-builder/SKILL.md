@@ -5,7 +5,9 @@ description: This skill should be used when the user asks to "create a Telegram 
 
 # Telegram Bot Builder
 
-Comprehensive guidance for building Telegram bots using the Bot API (v9.4). Covers both Node.js and Python ecosystems with production-ready patterns for authentication, messaging, keyboards, media handling, payments, inline mode, webhooks, and deployment.
+Comprehensive guidance for building Telegram bots using the Bot API (reference files snapshot Bot API 9.4, February 2026; see the version note below). Covers both Node.js and Python ecosystems with production-ready patterns for authentication, messaging, keyboards, media handling, payments, inline mode, webhooks, and deployment.
+
+> **Version note:** Bot API has since moved to 10.x (10.5, November 2026: guest mode, rich messages, ephemeral messages, HTML widgets, `setMySettings`). Breaking changes since 9.4: `getMe` now returns `BotFullInfo`, and the getMe-only bot fields (such as `can_join_groups`, `can_read_all_group_messages`, `supports_inline_queries`) were removed from `User`; `StoryAreaPosition` was renamed `AreaPosition`; polls may have a single option. Check https://core.telegram.org/bots/api-changelog before relying on this snapshot.
 
 ## When to Use This Skill
 

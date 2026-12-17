@@ -128,6 +128,8 @@ def lint(path):
                 if PLACEHOLDER_RE.search(text):
                     add("ERROR", idx, f"placeholder text left in: '{text.strip()[:50]}'")
                 bullets = [p for p in shape.text_frame.paragraphs if p.text.strip()]
+                # footer chrome (label, slide number) in the bottom band is meta text, not content
+                chrome = shape.top is not None and shape.top > sh_ * 0.88 and len(text.split()) <= 12
                 if len(bullets) > MAX_BULLETS and len(text) > 200:
                     add("WARN", idx, f"{len(bullets)} paragraphs in one box; split or summarize")
                 for p in shape.text_frame.paragraphs:
@@ -136,7 +138,7 @@ def lint(path):
                             continue
                         if r.font.name:
                             fonts[r.font.name.replace(" Bold", "").replace(" Light", "")] += 1
-                        if r.font.size and r.font.size.pt * scale < MIN_PT and len(r.text.strip()) > 25:
+                        if r.font.size and r.font.size.pt * scale < MIN_PT and len(r.text.strip()) > 25 and not chrome:
                             small.append(r.font.size.pt * scale)
                         try:
                             if r.font.color and r.font.color.type is not None and r.font.color.rgb is not None:

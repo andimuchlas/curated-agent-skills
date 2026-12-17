@@ -9,8 +9,10 @@ When the `n8n_instances` tool is available, the user has **multi-instance mode**
 connection can reach several n8n instances (e.g. `prod`, `staging`, or one per client/team).
 Every other n8n tool (`n8n_get_workflow`, `n8n_list_workflows`, `n8n_update_partial_workflow`,
 `n8n_manage_datatable`, `n8n_manage_credentials`, `n8n_executions`, `n8n_test_workflow`, …) runs
-against **whichever instance this session is currently targeting**. There is no per-call instance
-argument: you change the target only by switching. Target the wrong instance and a read returns the
+against **whichever instance this session is currently targeting**. Unless the tools' input
+schemas list an optional `instance` property (n8n-mcp ≥ 2.94.0, advertised only when the hosting
+layer enables it — then pass `instance: "<name>"` to route that one call), there is no per-call
+instance argument: you change the target only by switching. Target the wrong instance and a read returns the
 wrong data and a write lands in the wrong place — usually with **no error** (the one exception is an
 ambiguous credential write, which fails closed; see below). So target deliberately.
 
@@ -108,8 +110,8 @@ retry the write. See rule 6.
   the session and survives reconnects, idle, and backend deploys** (~24h, the MCP session lifetime)
   — you should not need to re-switch before every call.
 - Other sessions / terminals are **independent**: switching here does not move them.
-- One session targets **one instance at a time**. There is no per-call instance argument; you
-  change the target only via `switch`.
+- One session targets **one instance at a time**. Without an advertised `instance` argument
+  (see top), you change the target only via `switch`.
 - **Reads and non-credential writes** route to the currently-selected instance, silently — a
   misroute produces wrong data or a `NOT_FOUND`, not an error.
 - **Credential writes are the one guarded case.** They route the same way, except the server

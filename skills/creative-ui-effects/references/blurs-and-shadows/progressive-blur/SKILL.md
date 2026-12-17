@@ -230,6 +230,7 @@ description: Create a layered CSS progressive blur (top or bottom) using multipl
 - `backdrop-filter` needs content behind it; it will not blur a flat background.
 - High blur values are GPU-heavy; reduce steps on low-end devices.
 - Ensure `pointer-events: none` stays to avoid blocking clicks.
+- Unprefixed `backdrop-filter` needs Safari 18+ and unprefixed `mask` needs Chrome 120+ / Safari 15.4+; add `-webkit-backdrop-filter` and `-webkit-mask` copies only if older browsers must be supported.
 
 ## Questions to ask when specs are missing
 - Should the blur start from the top or bottom?
