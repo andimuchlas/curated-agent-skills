@@ -37,7 +37,8 @@ Options:
 }
 
 $SourceDir = Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) "skills"
-$HomeDir = [Environment]::GetFolderPath("UserProfile")
+# Honor USERPROFILE/HOME from the environment (GetFolderPath ignores them); pwsh on Linux/macOS has only HOME.
+$HomeDir = if ($env:USERPROFILE) { $env:USERPROFILE } elseif ($env:HOME) { $env:HOME } else { [Environment]::GetFolderPath("UserProfile") }
 
 $Tools = @(
     @{ Id = "claude"; Name = "Claude Code";        Dir = Join-Path $HomeDir ".claude\skills";
